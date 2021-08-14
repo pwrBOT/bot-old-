@@ -11,7 +11,7 @@ module.exports = {
     const guildConfig = await guild.findOne({ guildId: MessageCreate.guild.id })
 
     if (guildConfig) {
-      await guild.findOneAndUpdate({ guild: MessageCreate.guild.id }, {
+      await guild.findOneAndUpdate({ guildId: MessageCreate.guild.id }, {
         $set: {
           prefix: `${prefix}`
         }
@@ -21,7 +21,7 @@ module.exports = {
     }
     if (!guildConfig) {
       const newGuild = await guild.create({
-        guild: MessageCreate.guild.id,
+        guildId: MessageCreate.guild.id,
         prefix: `${prefix}`
       })
       await newGuild.save()

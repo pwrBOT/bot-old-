@@ -33,7 +33,7 @@ client.on('messageCreate', async (message) => {
 
         // Prefix Get Start
         if (data.prefix === null) {
-            await guild.findOneAndUpdate({ guild: message.guild.id }, {
+            await guild.findOneAndUpdate({ guildId: message.guild.id }, {
                 $set: {
                     prefix: 'p'
                 }

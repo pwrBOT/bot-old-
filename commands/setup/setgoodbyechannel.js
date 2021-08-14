@@ -12,7 +12,7 @@ module.exports = {
     const guildConfig = await guild.findOne({ guildId: message.guild.id })
 
     if (guildConfig) {
-      await guild.findOneAndUpdate({ guild: message.guild.id }, {
+      await guild.findOneAndUpdate({ guildId: message.guild.id }, {
         $set: {
           goodbyeChannel: `${goodbyeChannel.id}`
         }
@@ -22,7 +22,7 @@ module.exports = {
     }
     if (!guildConfig) {
       const newGuild = await guild.create({
-        guild: message.guild.id,
+        guildId: message.guild.id,
         goodbyeChannel: `${goodbyeChannel.id}`
       })
       await newGuild.save()

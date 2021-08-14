@@ -27,7 +27,7 @@ client.on('guildCreate', async (guild) => {
   }
   // Creating a guild schema
   const newGuild = await Guild.create({
-    guild: guild.id,
+    guildId: guild.id,
     language: `en`
   });
   await newGuild.save();
