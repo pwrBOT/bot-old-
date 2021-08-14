@@ -1,4 +1,4 @@
-const Discord = require('discord.js');
+const Discord = require('discord.js')
 
 module.exports = {
   name: 'ping',
@@ -24,30 +24,30 @@ module.exports = {
       `
       )
       .setColor('GREEN')
-      .setTimestamp();
+      .setTimestamp()
 
     msg.edit({
       content: 'Loaded',
       embeds: [embed]
-    }); // edit message content
+    }) // edit message content
   }
 }
 
-async function getDBPingData() {
+async function getDBPingData () {
   // get the fetch data ping
-  const startGet = Date.now();
-  await quick.get('QR=.');
-  const endGet = Date.now() - startGet;
+  const startGet = Date.now()
+  await quick.get('QR=.')
+  const endGet = Date.now() - startGet
 
   // get the wright data ping
-  const startWright = Date.now();
-  await quick.set('QR=.', Buffer.from(startWright.toString()).toString('base64'));
-  const endWright = Date.now() - startWright;
+  const startWright = Date.now()
+  await quick.set('QR=.', Buffer.from(startWright.toString()).toString('base64'))
+  const endWright = Date.now() - startWright
 
   // avrage ping time
-  const avarage = (endGet + endWright) / 2;
+  const avarage = (endGet + endWright) / 2
   try {
     // ????????
   } catch (error) { }
-  return { endGet, endWright, avarage };
+  return { endGet, endWright, avarage }
 }

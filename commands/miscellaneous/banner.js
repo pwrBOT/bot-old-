@@ -10,19 +10,19 @@ module.exports = {
   cooldown: 5,
 
   run: async (client, message, args) => {
-    const user = client.users.cache.get(message.mentions.members.first().id) || client.users.cache.get(args[0]) || message.author;
+    const user = client.users.cache.get(message.mentions.members.first().id) || client.users.cache.get(args[0]) || message.author
 
-    const uid = user.id;
+    const uid = user.id
 
     const response = Fetch(`https://discord.com/api/v8/users/${uid}`, {
       method: 'GET',
       headers: {
         Authorization: `Bot ${process.env.token}`
       }
-    });
+    })
 
-    let receive = '';
-    let banner = 'https://cdn.discordapp.com/attachments/829722741288337428/834016013678673950/banner_invisible.gif';
+    let receive = ''
+    let banner = 'https://cdn.discordapp.com/attachments/829722741288337428/834016013678673950/banner_invisible.gif'
 
     response.then(a => {
       if (a.status !== 404) {
@@ -35,28 +35,28 @@ module.exports = {
               headers: {
                 Authorization: `Bot ${process.env.token}`
               }
-            });
-            let statut = '';
+            })
+            let statut = ''
             response2.then(b => {
-              statut = b.status; // ???? statut
+              statut = b.status // ???? statut
 
               banner = `https://cdn.discordapp.com/banners/${uid}/${receive}.gif?size=1024`
               if (statut === 415) {
                 banner = `https://cdn.discordapp.com/banners/${uid}/${receive}.png?size=1024`
               }
-            });
+            })
           }
-        });
+        })
       }
-    });
+    })
 
     setTimeout(() => {
       const embed = new MessageEmbed()
         .setColor('BLACK')
         .setAuthor(`${user.tag}'s Banner:`)
-        .setImage(banner);
+        .setImage(banner)
 
-      message.channel.send({ embeds: [embed] });
-    }, 1000);
+      message.channel.send({ embeds: [embed] })
+    }, 1000)
   }
 }

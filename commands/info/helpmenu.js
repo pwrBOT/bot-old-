@@ -1,4 +1,4 @@
-const Discord = require('discord.js');
+const Discord = require('discord.js')
 
 module.exports = {
   name: 'help',
@@ -10,9 +10,9 @@ module.exports = {
   run: async (client, message, args) => {
     const directories = [
       ...new Set(client.commands.map((cmd) => cmd.directory))
-    ];
+    ]
 
-    const formatString = (string) => `${string[0].toUpperCase()}${string.slice(1).toLowerCase()}`; // ??? Just no? :(
+    const formatString = (string) => `${string[0].toUpperCase()}${string.slice(1).toLowerCase()}` // ??? Just no? :(
 
     const categories = directories.map((dir) => {
       const getCommands = client.commaАnds
@@ -22,14 +22,14 @@ module.exports = {
             name: cmd.name || 'Not Named Yet',
             description: cmd.description || 'No Description Set'
           }
-        });
+        })
       return {
         directory: formatString(dir),
         commands: getCommands
-      };
-    });
+      }
+    })
 
-    const embed = new Discord.MessageEmbed().setDescription('Please Choose a Category In The Dropdown Menu');
+    const embed = new Discord.MessageEmbed().setDescription('Please Choose a Category In The Dropdown Menu')
 
     const components = (state) => [
       new Discord.MessageActionRow()
@@ -44,24 +44,24 @@ module.exports = {
                   label: cmd.directory,
                   value: cmd.directory.toLowerCase(),
                   description: `Comamnds From The ${cmd.directory} Category`
-                };
+                }
               })
             )
         )
-    ];
+    ]
 
     const initialMessage = await message.reply({ // ??? unused variable
       embeds: [embed],
       components: components(false)
-    });
+    })
 
     const collector = message.channel.createMessageComponentCollector({
       componentType: 'SELECT_MENU'
-    });
+    })
 
     collector.on('collect', (interaction) => {
-      const [directory] = interaction.values;
-      const category = categories.find(x => x.directory.toLowerCase() === directory);
+      const [directory] = interaction.values
+      const category = categories.find(x => x.directory.toLowerCase() === directory)
 
       const categoryEmbed = new Discord.MessageEmbed()
         .setTitle(`${directory} Commands`)
@@ -78,6 +78,6 @@ module.exports = {
         )
 
       interaction.reply({ embeds: [categoryEmbed], ephemeral: true })
-    });
+    })
   }
 }

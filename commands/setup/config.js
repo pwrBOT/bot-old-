@@ -1,6 +1,6 @@
-require('dotenv').config();
-const Discord = require('discord.js');
-const Guild = require('../../models/guild');
+require('dotenv').config()
+const Discord = require('discord.js')
+const Guild = require('../../models/guild')
 
 module.exports = {
   name: 'config',
@@ -27,35 +27,35 @@ module.exports = {
         '**__Features__**\n​\n' +
         '⚙️ Autorole ⚙️:   Section Name : **autorole**\n​' +
         '⚙️ Anticurse ⚙️:   Section Name : **anticurse enable/disable**\n​')
-      .setColor('RED');
+      .setColor('RED')
 
     Guild.findOne({ guildId: message.guild.id }, async (err, data) => {
-      if (!data) return message.channel.send({ embeds: [nothing] });
+      if (!data) return message.channel.send({ embeds: [nothing] })
 
       // Chat Bot Channel
       if (!data.chatbotChannel) {
-        chatbotchannel = '`Not Set Up`';
-      } else chatbotchannel = `<#${data.chatbotChannel}>`;
+        chatbotchannel = '`Not Set Up`'
+      } else chatbotchannel = `<#${data.chatbotChannel}>`
       // Welcome Channel
       if (!data.welcomeChannel) {
-        welcomeChannel = '`Not Set Up`';
-      } else welcomeChannel = `<#${data.welcomeChannel}>`;
+        welcomeChannel = '`Not Set Up`'
+      } else welcomeChannel = `<#${data.welcomeChannel}>`
       // Leave Channel
       if (!data.leaveChannel) {
-        leaveChannel = '`Not Set Up`';
-      } else leaveChannel = `<#${data.leaveChannel}>`;
+        leaveChannel = '`Not Set Up`'
+      } else leaveChannel = `<#${data.leaveChannel}>`
       // Level Channel
       if (!data.levelChannel) {
-        levelChannel = '`Not Set Up`';
-      } else levelChannel = `<#${data.levelChannel}>`;
+        levelChannel = '`Not Set Up`'
+      } else levelChannel = `<#${data.levelChannel}>`
       // Ticket Channel
       if (!data.ticketParent) {
-        ticketParent = '`Not Set Up`';
-      } else ticketParent = `<#${data.ticketParent}>`;
+        ticketParent = '`Not Set Up`'
+      } else ticketParent = `<#${data.ticketParent}>`
       // Log Channel
       if (!data.logsChannel) {
-        logsChannel = '`Not Set Up`';
-      } else logsChannel = `<#${data.logsChannel}>`;
+        logsChannel = '`Not Set Up`'
+      } else logsChannel = `<#${data.logsChannel}>`
       // |=================================================================================|
       // |=================================================================================|
       // |                                | THE EMBED |                                    |
@@ -82,9 +82,9 @@ module.exports = {
           `⚙️ **Anticurse** ⚙️:   \`${data.antiCurse || 'Not Set Up (default is off)'}\`\n`
         )
         .setFooter(message.author.tag, message.author.displayAvatarURL())
-        .setTimestamp();
+        .setTimestamp()
 
-      message.channel.send({ embeds: [ConfigEmbed] });
+      message.channel.send({ embeds: [ConfigEmbed] })
     })
   }
 }

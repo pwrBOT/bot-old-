@@ -5,7 +5,7 @@ module.exports = {
 
   run: async (client, message, args) => {
     const content = args.join(' ')
-    if (!content) return message.channel.send('Please provide a country name!');
+    if (!content) return message.channel.send('Please provide a country name!')
 
     try {
       const c = await country(content)
@@ -19,11 +19,11 @@ module.exports = {
         .addField('Region', c.region, true)
         .addField('Population', c.population, true)
         .addField('Area', c.area, true)
-        .addField('Currency', `${c.currency.name} (${c.currency.short})\nSymbol: ${c.currency.symbol}`);
+        .addField('Currency', `${c.currency.name} (${c.currency.short})\nSymbol: ${c.currency.symbol}`)
 
-      message.channel.send({ embeds: [embed] });
+      message.channel.send({ embeds: [embed] })
     } catch (error) {
-      message.channel.send('Invaid country!');
+      message.channel.send('Invaid country!')
     }
   }
 }

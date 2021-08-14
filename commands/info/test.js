@@ -4,6 +4,6 @@ module.exports = {
   description: 'for testing',
 
   run: async (client, message, args) => {
-    message.channel.send(``)
+    message.channel.send('')
   }
 }

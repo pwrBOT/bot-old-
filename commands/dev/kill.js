@@ -7,8 +7,8 @@ module.exports = {
   permissions: ['ADMINISTRATOR'],
 
   run: async (client, message) => {
-    if (!message.member.permissions.has('ADMINISTRATOR')) return message.channel.send('You are no admin!');
-    exec('forever stopall');
-    process.exit(1);
+    if (!message.member.permissions.has('ADMINISTRATOR')) return message.channel.send('You are no admin!')
+    exec('forever stopall')
+    process.exit(1)
   }
 }

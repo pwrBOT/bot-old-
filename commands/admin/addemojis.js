@@ -1,4 +1,4 @@
-const Discord = require('discord.js');
+const Discord = require('discord.js')
 
 module.exports = {
   name: 'addemoji',
@@ -8,16 +8,16 @@ module.exports = {
   cooldown: 20,
 
   run: async (client, message, args) => {
-    if (!args.length) return message.channel.send('Please specify some entojis to add to the server');
+    if (!args.length) return message.channel.send('Please specify some entojis to add to the server')
 
     for (const emojis of args) {
-      const getEmoji = Discord.Util.parseEmoji(emojis);
+      const getEmoji = Discord.Util.parseEmoji(emojis)
 
       if (getEmoji.id) {
-        const emojiExt = getEmoji.animated ? '.gif' : '.png';
-        const emojiUrl = `https://cdn.discordapp.com/emojis/${getEmoji.id + emojiExt}`;
+        const emojiExt = getEmoji.animated ? '.gif' : '.png'
+        const emojiUrl = `https://cdn.discordapp.com/emojis/${getEmoji.id + emojiExt}`
         message.guild.emojis.create(emojiUrl, getEmoji.name).then((emoji) => {
-          message.channel.send(`Successfully Added : ${emoji} (\`${emoji.name}\`) to the server!`);
+          message.channel.send(`Successfully Added : ${emoji} (\`${emoji.name}\`) to the server!`)
         })
       }
     }

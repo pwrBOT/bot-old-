@@ -5,9 +5,9 @@ module.exports = {
 
   run: async (client, message) => {
     client.on('guildMemberAdd', member => {
-      message.channel.send(`${member} has joined the server!`);
+      message.channel.send(`${member} has joined the server!`)
     })
-    
-    client.emit('guildMemberAdd', message.member);
+
+    client.emit('guildMemberAdd', message.member)
   }
 }

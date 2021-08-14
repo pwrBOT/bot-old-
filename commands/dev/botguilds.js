@@ -9,7 +9,7 @@ module.exports = {
   run: async (client, message, args) => {
     if (message.author.id == ownerid) {
       if (!message.guild.me.permissions.has('GUILD_BANS')) {
-        return message.channel.send('I Dont Have Permissions');
+        return message.channel.send('I Dont Have Permissions')
       }
 
       if (client.guilds.cache.size < 5) {
@@ -19,7 +19,7 @@ module.exports = {
             .map(r => r)
             .map((r, i) => `__**${i + 1}**__ - **${r.name}** \n> *${r.memberCount}* Members\n> ID - *${r.id}*`)
             .slice(0, 5)
-            .join('\n\n');
+            .join('\n\n')
 
         const embed = new Discord.MessageEmbed()
           .setAuthor(
@@ -30,14 +30,14 @@ module.exports = {
           .setFooter(client.user.username)
           .setTitle('Bot Inv')
           // .setURL('')
-          .setDescription(description);
+          .setDescription(description)
 
-        return message.channel.send({ embeds: [embed] });
+        return message.channel.send({ embeds: [embed] })
       }
 
-      let i0 = 0;
-      let i1 = 5;
-      let page = 1;
+      let i0 = 0
+      let i1 = 5
+      let page = 1
 
       let description =
         `Total Servers - ${client.guilds.cache.size}\n\n` +
@@ -46,7 +46,7 @@ module.exports = {
           .map(r => r)
           .map((r, i) => `__**${i + 1}**__ - **${r.name}** \n> *${r.memberCount}* Members\n> ID - *${r.id}*`)
           .slice(0, 5)
-          .join('\n\n');
+          .join('\n\n')
 
       const embed = new Discord.MessageEmbed()
         .setAuthor(
@@ -56,32 +56,32 @@ module.exports = {
         .setColor('GREEN')
         .setFooter(client.user.username)
         .setTitle(`Page - ${page}/${Math.ceil(client.guilds.cache.size / 5)}`)
-        .setDescription(description);
+        .setDescription(description)
 
-      const msg = await message.channel.send({ embeds: [embed] });
+      const msg = await message.channel.send({ embeds: [embed] })
 
-      await msg.react('⬅');
-      await msg.react('❌');
-      await msg.react('➡');
+      await msg.react('⬅')
+      await msg.react('❌')
+      await msg.react('➡')
 
       const collector = msg.createReactionCollector(
         (reaction, user) => user.id === message.author.id
-      );
+      )
 
       collector.on('collect', async (reaction, user) => {
-        if (user.id === '840317210379812875') return ///////// ???????????
+        if (user.id === '840317210379812875') return /// ////// ???????????
         if (reaction._emoji.name === '⬅') {
-          i0 = i0 - 5;
-          i1 = i1 - 5;
-          page = page - 1;
+          i0 = i0 - 5
+          i1 = i1 - 5
+          page = page - 1
 
           if (i0 + 1 < 0) {
-            console.log(i0); // ???
-            return;
+            console.log(i0) // ???
+            return
           }
           if (!i0 || !i1) { /// ???? Bro fix that shit!
-            console.log('here'); // ???
-            return;
+            console.log('here') // ???
+            return
           }
 
           description =
@@ -93,25 +93,25 @@ module.exports = {
                 (r, i) => `__**${i + 1}**__ - **${r.name}** \n> *${r.memberCount}* Members\n> ID - *${r.id}*`
               )
               .slice(i0, i1)
-              .join('\n');
+              .join('\n')
 
           embed.setTitle(
             `Page - ${page}/${Math.round(client.guilds.cache.size / 5 + 1)}`
-          ).setDescription(description);
+          ).setDescription(description)
 
-          msg.edit({ embeds: [embed] });
+          msg.edit({ embeds: [embed] })
         }
 
         if (reaction._emoji.name === '➡') {
-          i0 = i0 + 5;
-          i1 = i1 + 5;
-          page = page + 1;
+          i0 = i0 + 5
+          i1 = i1 + 5
+          page = page + 1
 
           if (i1 > client.guilds.cache.size + 5) {
-            return msg.delete();
+            return msg.delete()
           }
           if (!i0 || !i1) {
-            return msg.delete();
+            return msg.delete()
           }
 
           description =
@@ -121,18 +121,18 @@ module.exports = {
               .map(r => r)
               .map((r, i) => `__**${i + 1}**__ - **${r.name}** \n> *${r.memberCount}* Members\n> ID - *${r.id}*`)
               .slice(i0, i1)
-              .join('\n');
+              .join('\n')
 
-          embed.setTitle(`Page - ${page}/${Math.round(client.guilds.cache.size / 5 + 1)}`).setDescription(description);
+          embed.setTitle(`Page - ${page}/${Math.round(client.guilds.cache.size / 5 + 1)}`).setDescription(description)
 
-          msg.edit({ embeds: [embed] });
+          msg.edit({ embeds: [embed] })
         }
 
         if (reaction._emoji.name === '❌') {
-          return msg.delete();
+          return msg.delete()
         }
 
-        await reaction.users.remove(message.author.id);
+        await reaction.users.remove(message.author.id)
       })
     } else {
       // ??????????????????????????????????????????????????????????????????? Are you okay?

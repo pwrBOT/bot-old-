@@ -1,6 +1,6 @@
-const { MessageEmbed } = require('discord.js');
-const branding = require('../../config.json').branding;
-const { exec } = require('child_process');
+const { MessageEmbed } = require('discord.js')
+const branding = require('../../config.json').branding
+const { exec } = require('child_process')
 
 module.exports = {
   name: 'restart',
@@ -9,26 +9,26 @@ module.exports = {
   permissions: ['ADMINISTRATOR'],
 
   run: async (client, message) => {
-    if (!message.member.permissions.has('ADMINISTRATOR')) return message.channel.send('You are no admin!');
+    if (!message.member.permissions.has('ADMINISTRATOR')) return message.channel.send('You are no admin!')
 
     const embed = new MessageEmbed()
       .setTitle('⚠️ Bot-Restart')
       .setDescription(`User ${message.author} triggered a bot restart!`)
       .setFooter(`${branding}`)
       .setTimestamp()
-      .setColor('RED');
+      .setColor('RED')
 
-    await message.channel.send({ embeds: [embed] });
-    let timer = 5;
+    await message.channel.send({ embeds: [embed] })
+    let timer = 5
     var interval = setInterval(() => {
       if (timer == 0) {
-        clearInterval(interval);
-        message.channel.send('Restaaaaaaaart!');
-        exec('forever restartall');
+        clearInterval(interval)
+        message.channel.send('Restaaaaaaaart!')
+        exec('forever restartall')
       } else {
-        message.channel.send(String(timer));
-        timer--;
+        message.channel.send(String(timer))
+        timer--
       }
-    }, 1000);
+    }, 1000)
   }
 }

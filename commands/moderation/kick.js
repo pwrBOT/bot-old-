@@ -1,6 +1,6 @@
-const { MessageEmbed } = require('discord.js');
-const branding = require('../../config.json').branding;
-const ms = require('ms');
+const { MessageEmbed } = require('discord.js')
+const branding = require('../../config.json').branding
+const ms = require('ms')
 
 module.exports = {
   name: 'kick',
@@ -9,11 +9,11 @@ module.exports = {
   usage: 'p kick \`@user\` (reason)',
 
   run: async (client, message, args) => {
-    if (!message.member.permissions.has('KICK_MEMBERS')) return message.channel.send('You are not allowed to use the kick command!');
-    const mentionedUser = message.mentions.members.first();
-    let reason = args.slice(1).join(' ');
-    if (!reason) reason = 'No reason given';
-    if (message.member.roles.highest.position <= mentionedUser.roles.highest.position) return message.channel.send('Sorry but you have to have higher roles then this person to use this command on them!');
+    if (!message.member.permissions.has('KICK_MEMBERS')) return message.channel.send('You are not allowed to use the kick command!')
+    const mentionedUser = message.mentions.members.first()
+    let reason = args.slice(1).join(' ')
+    if (!reason) reason = 'No reason given'
+    if (message.member.roles.highest.position <= mentionedUser.roles.highest.position) return message.channel.send('Sorry but you have to have higher roles then this person to use this command on them!')
 
     const kickEmbed = new MessageEmbed()
       .setTitle('⛔️ User kicked')
@@ -24,28 +24,28 @@ module.exports = {
       )
       .setFooter(`${branding}`)
       .setTimestamp()
-      .setColor('RED');
+      .setColor('RED')
 
     // kick
-    if (!args[0]) return message.channel.send('You have to mention a user to kick. Example: \`p kick @user reason\`');
-    if (!mentionedUser) return message.channel.send('The User mentioned is not on the server.');
+    if (!args[0]) return message.channel.send('You have to mention a user to kick. Example: \`p kick @user reason\`')
+    if (!mentionedUser) return message.channel.send('The User mentioned is not on the server.')
 
     try {
-      await mentionedUser.send({ embeds: [kickEmbed] });
+      await mentionedUser.send({ embeds: [kickEmbed] })
     } catch (err) {
-      console.log(`I was unable to message user: ${mentionedUser.user.username} about his kick.`);
+      console.log(`I was unable to message user: ${mentionedUser.user.username} about his kick.`)
     }
 
     try {
-      await message.channel.send({ embeds: [kickEmbed] });
+      await message.channel.send({ embeds: [kickEmbed] })
     } catch (err) {
-      console.log(`I was unable to send the message into: ${message.channel}`);
+      console.log(`I was unable to send the message into: ${message.channel}`)
     }
 
     try {
-      await mentionedUser.kick(reason);
+      await mentionedUser.kick(reason)
     } catch (err) {
-      console.log(`I was unable to kick user: ${mentionedUser.user.username}!`);
+      console.log(`I was unable to kick user: ${mentionedUser.user.username}!`)
     }
   }
 }
