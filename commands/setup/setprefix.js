@@ -8,7 +8,7 @@ module.exports = {
     const prefix = args[0]
     if (!prefix) return MessageCreate.channel.send('Provide a prefix!')
 
-    const guildConfig = await guild.findOne({ guild: MessageCreate.guild.id })
+    const guildConfig = await guild.findOne({ guildId: MessageCreate.guild.id })
 
     if (guildConfig) {
       await guild.findOneAndUpdate({ guild: MessageCreate.guild.id }, {

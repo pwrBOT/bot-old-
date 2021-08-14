@@ -10,7 +10,7 @@ module.exports = {
     permissions: ["ADMINISTRATOR"],
 
   run: async (client, message, args) => {
-        Guild.findOne({ guild: message.guild.id }, async(err, data) => {
+        Guild.findOne({ guildId: message.guild.id }, async(err, data) => {
             if(!args[0]) {
                 if(!data || !data.triggers) return message.reply('There are no triggers yet!')
                     let triggersEmbed = new discord.MessageEmbed()

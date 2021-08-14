@@ -11,7 +11,7 @@ client.on('messageCreate', async (message) => {
 
 
 
-  guild.findOne({ guild: message.guild.id }, async (err, data) => {
+  guild.findOne({ guildId: message.guild.id }, async (err, data) => {
     if (!data || !data.triggers) return;
     if (message.content.startsWith(`${data.prefix}trigger` || `${data.prefix} trigger`)) return;
     let arr = [];
@@ -26,9 +26,9 @@ client.on('messageCreate', async (message) => {
   })
 
 
-    const guildCheck = await guild.findOne({ guild: message.guild.id })
+    const guildCheck = await guild.findOne({ guildId: message.guild.id })
 
-    guild.findOne({ guild: message.guild.id }, async (err, data) => {
+    guild.findOne({ guildId: message.guild.id }, async (err, data) => {
         if (!data) return console.log('No Data')
 
         // Prefix Get Start

@@ -11,7 +11,7 @@ module.exports = {
         if (!command) return message.channel.send('Please specify a command');
         if (!!client.commands.get(command) === false) return message.channel.send('This command does not exist'); // If the "command" is not a command then it will reply
 
-        Guild.findOne({ guild: message.guild.id }, async (err, data) => {
+        Guild.findOne({ guildId: message.guild.id }, async (err, data) => {
             if (err) throw err;
             if (data) {
                 if (data.cmds.includes(command)) {

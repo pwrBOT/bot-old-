@@ -30,7 +30,7 @@ module.exports = {
     if (!iso.includes(langL)) {
       return MessageCreate.channel.send(`The language "${lang}" is not apart of the avaiable languages sorry for the inconvenience`)
     }
-    const guildConfig = await guild.findOne({ guild: MessageCreate.guild.id })
+    const guildConfig = await guild.findOne({ guildId: MessageCreate.guild.id })
 
     if (guildConfig) {
       await guild.findOneAndUpdate({ guild: MessageCreate.guild.id }, {

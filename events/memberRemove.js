@@ -9,7 +9,7 @@ registerFont('./Poppins-SemiBold.ttf', { family: 'Poppins-Bold' })
 
 // Event (Guild Member Join) \\
 client.on('guildMemberRemove', async member => {
-  guild.findOne({ guild: member.guild.id }, async (err, data) => {
+  guild.findOne({ guildId: member.guild.id }, async (err, data) => {
     if (!data.goodbyeChannel) return
 
     // Channel For Testing \\

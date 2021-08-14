@@ -9,7 +9,7 @@ module.exports = {
 
     if (!goodbyeChannel) return message.channel.send('Please specify a valid channel to set as welcome channel')
 
-    const guildConfig = await guild.findOne({ guild: message.guild.id })
+    const guildConfig = await guild.findOne({ guildId: message.guild.id })
 
     if (guildConfig) {
       await guild.findOneAndUpdate({ guild: message.guild.id }, {
