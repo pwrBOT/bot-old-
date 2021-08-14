@@ -1,0 +1,17 @@
+{
+    "token": "ODE1NjIxMTE1NzY5OTEzMzY0.YDvEWw.Cf2o6jfZMeDBPQS30PF-4V32U1k",
+    "prefix": "p",
+    "mongooseConnectionString": "mongodb://bot:SuperSafePassword@172.20.0.10/bot",
+    "branding": "powered by PowerBot",
+    "logchannel": "874336394900819979",
+
+
+    "emoji": {
+        "play": "▶️",
+        "stop": "⏸",
+        "queue": "📄",
+        "success": "✔️",
+        "repeat": "🔁",
+        "error": "❌"
+    }
+}
