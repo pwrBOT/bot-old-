@@ -1,5 +1,3 @@
-const { discord, client, MessageCreate } = require('discord.js')
-const token = require('../../config.json').token
 const { exec } = require('child_process')
 
 module.exports = {
@@ -8,9 +6,9 @@ module.exports = {
   description: '',
   permissions: ['ADMINISTRATOR'],
 
-  run: async (client, MessageCreate) => {
-    if (!MessageCreate.member.permissions.has('ADMINISTRATOR')) return MessageCreate.channel.send('You are no admin!')
-    exec('forever stopall')
-    process.exit(1)
+  run: async (client, message) => {
+    if (!message.member.permissions.has('ADMINISTRATOR')) return message.channel.send('You are no admin!');
+    exec('forever stopall');
+    process.exit(1);
   }
 }

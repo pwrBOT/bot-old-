@@ -1,7 +1,7 @@
 const mongo = require('mongoose')
 
 module.exports = mongo.model('Guild_Config', new mongo.Schema({
-  guild: String,
+  guildId: String,
   cmds: Array,
   prefix: String,
   language: String,

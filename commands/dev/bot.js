@@ -1,5 +1,5 @@
-const discord = require('discord.js');
-const moment = require('moment')
+const Discord = require('discord.js');
+const Moment = require('moment');
 
 module.exports = {
     name: 'bot',
@@ -7,17 +7,18 @@ module.exports = {
     description: "Gives info on the bot!",
     permissions: ["SEND_MESSAGES"],
     cooldown: 30,
-  run: async (client, MessageCreate, args) => {
 
-        const botEmbed = new discord.MessageEmbed()
+    run: async (client, message, args) => {
+
+        const botEmbed = new Discord.MessageEmbed()
             .setColor('RED')
             .setTitle(`Bot's Info`)
             .setThumbnail(client.user.displayAvatarURL())
             .setDescription(`​\n**__General__**\n\n`
-            
+
                 + `🏷️|**Bots Tag:** \`${client.user.tag}\`\n`
                 + `🆔|**Bots ID:** \`${client.user.id}\`\n`
-                + `⌚️|**Bot Created At:** \`${moment(client.user.createdAt).fromNow()}\`\n`
+                + `⌚️|**Bot Created At:** \`${Moment(client.user.createdAt).fromNow()}\`\n`
                 + `⌚️|**Uptime:** \`${duration(client.uptime)}\`\n\n\n`
 
 
@@ -32,19 +33,17 @@ module.exports = {
                 + `**__Technical Stats__**\n\n`
 
                 + `🏓|**API Latency:** \`${client.ws.ping}ms\`\n`
-                + `👾|**Discord.js:** \`v${discord.version}\`\n`
+                + `👾|**Discord.js:** \`v${Discord.version}\`\n`
                 + `🤖|**Node:** \`${process.version}\`\n`
                 + `🤖|**Ram Usage:** \`${(process.memoryUsage().heapTotal / 1024 / 1024).toFixed(2) + "MB"}\`\n`
-            )
-        return MessageCreate.channel.send({embeds: [botEmbed]})
+            );
+        return message.channel.send({ embeds: [botEmbed] });
     }
 }
 
 // Function For Bots Uptime
 
 function duration(ms) {
-
-
     let days = Math.floor(ms / 86400000).toString();
     let hrs = Math.floor((ms / 3600000) % 24).toString();
     let min = Math.floor((ms / 60000) % 60).toString();

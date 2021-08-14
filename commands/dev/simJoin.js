@@ -3,10 +3,11 @@ module.exports = {
   aliases: ['join'],
   description: 'Simulate a person joining the server.',
 
-  run: async (client, MessageCreate) => {
+  run: async (client, message) => {
     client.on('guildMemberAdd', member => {
-      MessageCreate.channel.send(`${member} has joined the server!`)
+      message.channel.send(`${member} has joined the server!`);
     })
-    client.emit('guildMemberAdd', MessageCreate.member)
+    
+    client.emit('guildMemberAdd', message.member);
   }
 }

@@ -4,23 +4,23 @@ module.exports = {
   permissions: ['SEND_MESSAGES'],
   cooldown: 1,
 
-  run: async (client, MessageCreate, args) => {
-    const queue = client.distube.getQueue(MessageCreate)
-    if (!queue) return MessageCreate.channel.send(`${client.emotes.error} | There is nothing playing!`)
+  run: async (client, message, args) => {
+    const queue = client.distube.getQueue(message);
+    if (!queue) return message.channel.send(`${client.emotes.error} | There is nothing playing!`);
     let mode = null
     switch (args[0]) {
       case 'off':
-        mode = 0
-        break
-      case 'song':
-        mode = 1
-        break
-      case 'queue':
-        mode = 2
-        break
+        mode = 0;
+        break;
+      case 'song': ;
+        mode = 1;
+        break;
+      case 'queue': ;
+        mode = 2;
+        break;
     }
-    mode = client.distube.setRepeatMode(MessageCreate, mode)
-    mode = mode ? mode === 2 ? 'Repeat queue' : 'Repeat song' : 'Off'
-    MessageCreate.channel.send(`${client.emotes.repeat} | Set repeat mode to \`${mode}\``)
+    mode = client.distube.setRepeatMode(message, mode); // ?????
+    mode = mode ? mode === 2 ? 'Repeat queue' : 'Repeat song' : 'Off'; // ?????
+    message.channel.send(`${client.emotes.repeat} | Set repeat mode to \`${mode}\``);
   }
 }

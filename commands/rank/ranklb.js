@@ -8,30 +8,30 @@ module.exports = {
   permissions: ['SEND_MESSAGES'],
   description: 'Shows leaderboard for top players xp rank',
 
-  run: async (client, MessageCreate, args) => {
+  run: async (client, message, args) => {
     let top
 
-    if (MessageCreate.guild.members.cache.size = 3) {
+    if (message.guild.members.cache.size = 3) {
       top = 3
-    } else if (MessageCreate.guild.members.cache.size = 5) {
+    } else if (message.guild.members.cache.size = 5) {
       top = 3
-    } else if (MessageCreate.guild.members.cache.size > 5 && MessageCreate.guild.members.cache.size < 10) {
+    } else if (message.guild.members.cache.size > 5 && message.guild.members.cache.size < 10) {
       top = 5
-    } else if (MessageCreate.guild.members.cache.size > 10 && MessageCreate.guild.members.cache.size < 20) {
+    } else if (message.guild.members.cache.size > 10 && message.guild.members.cache.size < 20) {
       top = 10
-    } else if (MessageCreate.guild.members.cache.size > 20) {
+    } else if (message.guild.members.cache.size > 20) {
       top = 15
     }
 
-    const Leaderboard = await Levels.fetchLeaderboard(MessageCreate.guild.id, top)
+    const Leaderboard = await Levels.fetchLeaderboard(message.guild.id, top)
     console.log(Leaderboard)
 
     if (Leaderboard.length < 1) {
-      return MessageCreate.channel.send('No one is ranked yet! Please make sure your level channel is set up!')
+      return message.channel.send('No one is ranked yet! Please make sure your level channel is set up!')
     }
     if (Leaderboard.length < top) {
-      rawLeaderboard = await Levels.fetchLeaderboard(MessageCreate.guild.id, Leaderboard.length)
-    } else rawLeaderboard = await Levels.fetchLeaderboard(MessageCreate.guild.id, top)
+      rawLeaderboard = await Levels.fetchLeaderboard(message.guild.id, Leaderboard.length)
+    } else rawLeaderboard = await Levels.fetchLeaderboard(message.guild.id, top)
 
     const leaderboard = await Levels.computeLeaderboard(client, rawLeaderboard, true)
 
@@ -39,10 +39,10 @@ module.exports = {
 
     const lbEmbed = new discord.MessageEmbed()
       .setColor('#00ff1e')
-      .setTitle(`This is the leaderboard is for the server  ${MessageCreate.guild.name}`)
+      .setTitle(`This is the leaderboard is for the server  ${message.guild.name}`)
       .setDescription(`‎${lb.join('\n\n')}`)
       .setTimestamp()
 
-    MessageCreate.channel.send({ embeds: [lbEmbed] })
+    message.channel.send({ embeds: [lbEmbed] })
   }
 }

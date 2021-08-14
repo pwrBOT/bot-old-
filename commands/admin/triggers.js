@@ -1,6 +1,7 @@
-const schema = require('../../models/guild');
+const Guild = require('../../models/guild');
 const prefix = 'p '
 const discord = require('discord.js')
+
 module.exports = {
     name : 'trigger',
     description: 'Add/Remove a trigger',
@@ -9,7 +10,7 @@ module.exports = {
     permissions: ["ADMINISTRATOR"],
 
   run: async (client, message, args) => {
-        schema.findOne({ guild: message.guild.id }, async(err, data) => {
+        Guild.findOne({ guild: message.guild.id }, async(err, data) => {
             if(!args[0]) {
                 if(!data || !data.triggers) return message.reply('There are no triggers yet!')
                     let triggersEmbed = new discord.MessageEmbed()
@@ -34,8 +35,8 @@ module.exports = {
                 let response = arg[1].toLowerCase().trim();
 
                 if(!data) {
-                    data = new schema({
-                        guild: message.guild.id,
+                    data = new Guild({
+                        guildId: message.guild.id,
                         triggers: {
                             trigger: trigger,
                             response: response,
@@ -83,3 +84,6 @@ module.exports = {
         })
     }
 }
+
+
+// WTF IS THIS???????

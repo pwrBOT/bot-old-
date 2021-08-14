@@ -1,12 +1,11 @@
-const client = require('../index')
-const Discord = require('discord.js')
-const discord = require('discord.js')
-const translate = require('translate')
+const client = require('../index');
+const Discord = require('discord.js');
+const Translate = require('translate');
 
 client.on('interactionCreate', async (interaction) => {
   // Slash Command Handling
   if (interaction.isCommand()) {
-    await interaction.deferReply()
+    await interaction.deferReply();
 
     // const getLanguage = await db.get(`language_${message.guild.id}`)
     // const languageCheck = await db.get(`language_${message.guild.id}`)
@@ -17,7 +16,7 @@ client.on('interactionCreate', async (interaction) => {
     // } else language = 'en'
 
     const cmd = client.slashCommands.get(interaction.commandName)
-    if (!cmd) { return }
+    if (!cmd) { return; }
 
     const args = []
 
@@ -25,12 +24,12 @@ client.on('interactionCreate', async (interaction) => {
       if (option.type === 'SUB_COMMAND') {
         if (option.name) args.push(option.name)
         option.options?.forEach((x) => {
-          if (x.value) args.push(x.value)
+          if (x.value) args.push(x.value);
         })
-      } else if (option.value) args.push(option.value)
+      } else if (option.value) args.push(option.value);
     }
-    interaction.member = interaction.guild.members.cache.get(interaction.user.id)
+    interaction.member = interaction.guild.members.cache.get(interaction.user.id);
 
-    await cmd.run(client, interaction, args, translate, discord)
+    await cmd.run(client, interaction, args, Translate, Discord);
   }
 })

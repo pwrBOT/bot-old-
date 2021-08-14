@@ -3,9 +3,10 @@ const { MessageEmbed } = require('discord.js')
 module.exports = {
   name: 'country',
 
-  run: async (client, MessageCreate, args, language) => {
+  run: async (client, message, args) => {
     const content = args.join(' ')
-    if (!content) return MessageCreate.channel.send('Please provide a country name!')
+    if (!content) return message.channel.send('Please provide a country name!');
+
     try {
       const c = await country(content)
       const embed = new MessageEmbed()
@@ -18,10 +19,11 @@ module.exports = {
         .addField('Region', c.region, true)
         .addField('Population', c.population, true)
         .addField('Area', c.area, true)
-        .addField('Currency', `${c.currency.name} (${c.currency.short})\nSymbol: ${c.currency.symbol}`)
-      MessageCreate.channel.send({ embeds: [embed] })
+        .addField('Currency', `${c.currency.name} (${c.currency.short})\nSymbol: ${c.currency.symbol}`);
+
+      message.channel.send({ embeds: [embed] });
     } catch (error) {
-      MessageCreate.channel.send('Invaid country!')
+      message.channel.send('Invaid country!');
     }
   }
 }
