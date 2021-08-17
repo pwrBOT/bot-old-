@@ -1,10 +1,11 @@
+const guild = require('../../models/guild')
 module.exports = {
   name: 'logschannel',
   cooldown: 5,
   description: 'Sets the channel where new members get logged/welcomed',
   permissions: ['MANAGE_CHANNELS'],
 
-  run: async (client, message, args, language, discord, guild) => {
+  run: async (client, message, args, language, discord) => {
     const logsChannel = message.mentions.channels.first() || message.guild.channels.cache.get(args[0])
 
     if (!logsChannel) return message.channel.send('Please specify a valid channel to set as welcome channel')

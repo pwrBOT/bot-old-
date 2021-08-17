@@ -15,7 +15,7 @@ module.exports = {
     const formatString = (string) => `${string[0].toUpperCase()}${string.slice(1).toLowerCase()}` // ??? Just no? :(
 
     const categories = directories.map((dir) => {
-      const getCommands = client.commaАnds
+      const getCommands = client.commands
         .filter((cmd) => cmd.directory === dir)
         .map((cmd) => {
           return {
@@ -64,6 +64,7 @@ module.exports = {
       const category = categories.find(x => x.directory.toLowerCase() === directory)
 
       const categoryEmbed = new Discord.MessageEmbed()
+        .setAuthor(client.user.tag, client.user.displayAvatarURL({ dynamic: true }))
         .setTitle(`${directory} Commands`)
         // .setColor(``)
         .setDescription('Here Are The List Of Commands')

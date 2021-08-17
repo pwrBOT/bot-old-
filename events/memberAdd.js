@@ -9,7 +9,7 @@ registerFont('./Poppins-SemiBold.ttf', { family: 'Poppins-Bold' })
 
 // Event (Guild Member Join) \\
 client.on('guildMemberAdd', async member => {
-  guild.findOne({ guildId: member.guild.id }, async (err, data) => {
+  const data = await guild.findOne({ guildId: member.guild.id })
     if (data.welcomeChannel) {
     // Channel For Testing \\
       const welcomeChannel = client.channels.cache.get(data.welcomeChannel)
@@ -119,7 +119,6 @@ client.on('guildMemberAdd', async member => {
       const attachment = new Discord.MessageAttachment(canvas.toBuffer(), AttachmentName)
       welcomeChannel.send({ files: [attachment] })
     }
-  })
   const userProfile = await user.findOne({ guildID: member.guild.id, userID: member.user.id })
   if (!userProfile) {
     const newUser = await user.create({

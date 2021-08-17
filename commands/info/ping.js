@@ -1,5 +1,5 @@
 const Discord = require('discord.js')
-
+const quick = require('quick.db')
 module.exports = {
   name: 'ping',
   aliases: ['pingit'],

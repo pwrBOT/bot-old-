@@ -57,7 +57,7 @@ client.on('ready', async () => {
   console.log(`Session Started: ${new Date()}`)
 
   // Sending Embed To Dev Channel Saying The Bot Is Online
-  const devChannel = await client.channels.cache.get('874853711049031740')
+  const devChannel = await client.channels.cache.get('876656201633517598')
 
   const onlineEmbed = new Discord.MessageEmbed()
     .setColor('GREEN')
@@ -86,7 +86,7 @@ client.on('shardDisconnect', () => {
 const status = queue => `Volume: \`${queue.volume}%\` | Filter: \`${queue.filter || 'Off'}\` | Loop: \`${queue.repeatMode ? queue.repeatMode === 2 ? 'All Queue' : 'This Song' : 'Off'}\` | Autoplay: \`${queue.autoplay ? 'On' : 'Off'}\``
 client.distube
   .on('playSong', (queue, song) => queue.textChannel.send(
-    `${client.emotes.play} | Playing \`${song.name}\` - \`${song.formattedDuration}\`\nRequested by: ${song.user}\n${status(queue)}`
+        `${client.emotes.play} | Playing \`${song.name}\` - \`${song.formattedDuration}\`\nRequested by: ${song.user}\n${status(queue)}`
   ))
   .on('addSong', (queue, song) => queue.textChannel.send(
         `${client.emotes.success} | Added ${song.name} - \`${song.formattedDuration}\` to the queue by ${song.user}`
@@ -117,5 +117,3 @@ client.distube
   .on('finishSong', queue => console.log('Finished The Song!'))
   .on('disconnect', queue => queue.textChannel.send('👋 Disconnected! 👋'))
   .on('empty', queue => queue.textChannel.send('The Voice Channel Is Currently Empty So I Am Going To Leave It in **30 Seconds**'))
-
-console.log('Bottom of index.js')

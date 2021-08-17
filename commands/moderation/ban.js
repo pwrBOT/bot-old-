@@ -5,6 +5,8 @@ module.exports = {
   name: 'ban',
   aliases: [''],
   description: 'Bans a user from the guild/server',
+  userperms: ['BAN_MEMBERS'],
+  botperms: ['BAN_MEMBERS'],
   usage: 'p ban \`@user\` (reason)',
 
   run: async (client, message, args) => {

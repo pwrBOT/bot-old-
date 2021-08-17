@@ -5,6 +5,7 @@ module.exports = {
   name: 'withdraw',
   aliases: ['with', 'wd'],
   permissions: [],
+  cooldown: 3,
   description: 'Deposit coins from your bank to your wallet',
 
   run: async (client, message, args) => {

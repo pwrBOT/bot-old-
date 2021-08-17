@@ -5,8 +5,10 @@ const guild = require('../models/guild')
 // _______________________________________________________________________________________________
 // CHANNEL LOGS
 // CHANNEL CREATE
-client.on('channelCreate', (channel) => {
+client.on('channelCreate', async(channel) => {
+  if(!client.guilds.cache.get(channel.guild.id)) return;
   guild.findOne({ guildId: channel.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await channel.guild.fetchAuditLogs({
       type: 'CHANNEL_CREATE'
@@ -23,8 +25,10 @@ client.on('channelCreate', (channel) => {
   })
 }) // DONE
 // CHANNEL DELETE
-client.on('channelDelete', (channel) => {
+client.on('channelDelete', async(channel) => {
+  if(!client.guilds.cache.get(channel.guild.id)) return;
   guild.findOne({ guildId: channel.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await channel.guild.fetchAuditLogs({
       type: 'CHANNEL_DELETE'
@@ -44,8 +48,10 @@ client.on('channelDelete', (channel) => {
 
 // THREAD LOGS
 // THREAD CREATE
-client.on('threadCreate', (thread) => {
+client.on('threadCreate', async(thread) => {
+  if(!client.guilds.cache.get(thread.guild.id)) return;
   guild.findOne({ guildId: thread.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await thread.guild.fetchAuditLogs({
       type: 'THREAD_CREATE'
@@ -62,8 +68,10 @@ client.on('threadCreate', (thread) => {
   })
 }) // DONE
 // THREAD DELETE
-client.on('threadDelete', (thread) => {
+client.on('threadDelete', async(thread) => {
+  if(!client.guilds.cache.get(thread.guild.id)) return;
   guild.findOne({ guildId: thread.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await thread.guild.fetchAuditLogs({
       type: 'THREAD_CREATE'
@@ -83,9 +91,11 @@ client.on('threadDelete', (thread) => {
 
 // EMOJI/STICKER LOGS
 // EMOJI CREATE
-client.on('emojiCreate', (emoji) => {
+client.on('emojiCreate', async(emoji) => {
+  if(!client.guilds.cache.get(emoji.guild.id)) return;
   guild.findOne({ guildId: emoji.guild.id }, async (err, data) => {
-    if (!data.logsChannel) return
+    if (err) return console.log(err)
+    if (!data || !data.logsChannel) return
     const user = await emoji.guild.fetchAuditLogs({
       type: 'EMOJI_CREATE'
     }).then(audit => audit.entries.first())
@@ -101,8 +111,10 @@ client.on('emojiCreate', (emoji) => {
   })
 }) // DONE
 // EMOJI DELETE
-client.on('emojiDelete', (emoji) => {
+client.on('emojiDelete', async(emoji) => {
+  if(!client.guilds.cache.get(emoji.guild.id)) return;
   guild.findOne({ guildId: emoji.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await emoji.guild.fetchAuditLogs({
       type: 'EMOJI_DELETE'
@@ -119,8 +131,10 @@ client.on('emojiDelete', (emoji) => {
   })
 }) // DONE
 // STICKER CREATE
-client.on('stickerCreate', (sticker) => {
+client.on('stickerCreate', async(sticker) => {
+  if(!client.guilds.cache.get(sticker.guild.id)) return;
   guild.findOne({ guildId: sticker.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await sticker.guild.fetchAuditLogs({
       type: 'STICKER_CREATE'
@@ -139,8 +153,10 @@ client.on('stickerCreate', (sticker) => {
   })
 }) // DONE
 // STICKER DELETE
-client.on('stickerDelete', (sticker) => {
+client.on('stickerDelete', async(sticker) => {
+  if(!client.guilds.cache.get(sticker.guild.id)) return;
   guild.findOne({ guildId: sticker.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await sticker.guild.fetchAuditLogs({
       type: 'STICKER_DELETE'
@@ -162,8 +178,10 @@ client.on('stickerDelete', (sticker) => {
 
 // MEMBER LOGS
 // MEMBER JOIN
-client.on('guildMemberAdd', (member) => {
+client.on('guildMemberAdd', async(member) => {
+  if(!client.guilds.cache.get(member.guild.id)) return;
   guild.findOne({ guildId: member.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
 
     const logsembed = new Discord.MessageEmbed()
@@ -177,8 +195,10 @@ client.on('guildMemberAdd', (member) => {
   })
 }) // DONE
 // MEMBER LEAVE
-client.on('guildMemberRemove', (member) => {
+client.on('guildMemberRemove', async(member) => {
+  if(!client.guilds.cache.get(member.guild.id)) return;
   guild.findOne({ guildId: member.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
 
     const logsembed = new Discord.MessageEmbed()
@@ -193,7 +213,9 @@ client.on('guildMemberRemove', (member) => {
 }) // DONE
 // MEMBER BAN
 client.on('guildBanAdd', async (member) => {
+  if(!client.guilds.cache.get(member.guild.id)) return;
   guild.findOne({ guildId: member.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await member.guild.fetchAuditLogs({
       type: 'MEMBER_BAN_ADD'
@@ -213,8 +235,10 @@ client.on('guildBanAdd', async (member) => {
   })
 }) // DONE
 // MEMBER UNBAN
-client.on('guildBanRemove', (member) => {
+client.on('guildBanRemove', async(member) => {
+  if(!client.guilds.cache.get(member.guild.id)) return;
   guild.findOne({ guildId: member.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await member.guild.fetchAuditLogs({
       type: 'MEMBER_BAN_REMOVE'
@@ -235,8 +259,10 @@ client.on('guildBanRemove', (member) => {
 
 // ROLE LOGS
 // ROLE CREATE
-client.on('roleCreate', (role) => {
+client.on('roleCreate', async(role) => {
+  if(!client.guilds.cache.get(role.guild.id)) return;
   guild.findOne({ guildId: role.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await role.guild.fetchAuditLogs({
       type: 'ROLE_CREATE'
@@ -253,8 +279,10 @@ client.on('roleCreate', (role) => {
   })
 }) // DONE
 // ROLE DELETE
-client.on('roleDelete', (role) => {
+client.on('roleDelete', async (role) => {
+  if(!await client.guilds.cache.get(role.guild.id)) return;
   guild.findOne({ guildId: role.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await role.guild.fetchAuditLogs({
       type: 'ROLE_DELETE'
@@ -274,40 +302,27 @@ client.on('roleDelete', (role) => {
 
 // MESSAGE LOGS
 // MESSAGE DELETE
-client.on('messageDelete', (message) => {
+client.on('messageDelete', async(message) => {
+  if(!client.guilds.cache.get(message.guild.id)) return;
   guild.findOne({ guildId: message.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
-    const user = await message.guild.fetchAuditLogs({
-      type: 'MESSAGE_DELETE'
-    }).then(audit => audit.entries.first())
-    const entry = user.executor
 
     const logsembed = new Discord.MessageEmbed()
       .setTitle('MESSAGE DELETED')
-      .setDescription(`**Deleter -> <@${entry.id}> (${entry.id})**\n**Name Of Author ->** ${message.author.tag}\n**ID Of Author ->** ${message.author.id}\n**Message Content ->** \n\`\`\`${message.content}\`\`\``)
+      .setDescription(`**Name Of Author ->** ${message.author.tag}\n**ID Of Author ->** ${message.author.id}\n**Message Content ->** \n\`\`\`${message.content}\`\`\``)
       .setColor('YELLOW')
       .setTimestamp()
 
     client.channels.cache.get(data.logsChannel).send({ embeds: [logsembed] })
   })
 }) // DONE
-// MESSAGE UPDATE
-client.on('messageUpdate', (message, newMessage) => {
-  guild.findOne({ guildId: message.guild.id }, async (err, data) => {
-    if (!data.logsChannel) return
 
-    const logsembed = new Discord.MessageEmbed()
-      .setTitle('MESSAGE EDITED')
-      .setDescription(`**Name Of Author ->** ${message.author.tag}\n**ID Of Author ->** ${message.author.id}\n\n\`\`\`Old: ${message.content}\`\`\`\n \`\`\`New: ${newMessage.content}\`\`\``)
-      .setColor('GREEN')
-      .setTimestamp()
-
-    client.channels.cache.get(data.logsChannel).send({ embeds: [logsembed] })
-  })
-}) // DONE
 // MESSAGE BULK DELETE
 client.on('messageDeleteBulk', async (channel, messages) => {
+  if(!client.guilds.cache.get(channel.guild.id)) return;
   guild.findOne({ guildId: channel.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await channel.guild.fetchAuditLogs({
       type: 'MESSAGE_DELETE_BULK'
@@ -328,8 +343,10 @@ client.on('messageDeleteBulk', async (channel, messages) => {
 // LOGGING UPDATES (ROLES, CHANNELS, EMOJIS, USERS, ETC)
 
 // CHANNEL UPDATE
-client.on('channelUpdate', (oldChannel, newChannel) => {
+client.on('channelUpdate', async(oldChannel, newChannel) => {
+  if(!client.guilds.cache.get(newChannel.guild.id)) return;
   guild.findOne({ guildId: oldChannel.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await oldChannel.guild.fetchAuditLogs({
       type: 'CHANNEL_UPDATE'
@@ -387,8 +404,10 @@ client.on('channelUpdate', (oldChannel, newChannel) => {
 }) // DONE
 
 // ROLE UPDATE
-client.on('roleUpdate', (oldRole, newRole) => {
+client.on('roleUpdate', async(oldRole, newRole) => {
+  if(!client.guilds.cache.get(newRole.guild.id)) return;
   guild.findOne({ guildId: oldRole.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await oldRole.guild.fetchAuditLogs({
       type: 'ROLE_UPDATE'
@@ -429,8 +448,10 @@ client.on('roleUpdate', (oldRole, newRole) => {
 }) // DONE
 
 // EMOJI UPDATE
-client.on('emojiUpdate', (oldEmoji, newEmoji) => {
+client.on('emojiUpdate', async(oldEmoji, newEmoji) => {
+  if(!client.guilds.cache.get(newEmoji.guild.id)) return;
   guild.findOne({ guildId: oldEmoji.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await oldEmoji.guild.fetchAuditLogs({
       type: 'EMOJI_UPDATE'
@@ -450,8 +471,10 @@ client.on('emojiUpdate', (oldEmoji, newEmoji) => {
 }) // DONE
 
 // STICKER UPDATE
-client.on('stickerUpdate', (oldSticker, newSticker) => {
+client.on('stickerUpdate', async(oldSticker, newSticker) => {
+  if(!client.guilds.cache.get(newSticker.guild.id)) return;
   guild.findOne({ guildId: oldSticker.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await oldSticker.guild.fetchAuditLogs({
       type: 'STICKER_UPDATE'
@@ -480,8 +503,10 @@ client.on('stickerUpdate', (oldSticker, newSticker) => {
 }) // DONE
 
 // THREAD UPDATE
-client.on('threadUpdate', (oldThread, newThread) => {
+client.on('threadUpdate', async(oldThread, newThread) => {
+  if(!client.guilds.cache.get(newThread.guild.id)) return;
   guild.findOne({ guildId: oldThread.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await oldThread.guild.fetchAuditLogs({
       type: 'THREAD_UPDATE'
@@ -501,9 +526,12 @@ client.on('threadUpdate', (oldThread, newThread) => {
 }) // DONE
 
 // USER UPDATE
-client.on('guildMemberUpdate', (old, member) => {
+client.on('guildMemberUpdate', async(old, member) => {
+  if(!client.guilds.cache.get(member.guild.id)) return;
+  if(member.user.id == client.user.id) return
   const newNick = member.guild.members.cache.get(member.user.id)
   guild.findOne({ guildId: old.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await old.guild.fetchAuditLogs({
       type: 'GUILD_MEMBER_UPDATE'
@@ -568,8 +596,10 @@ client.on('guildMemberUpdate', (old, member) => {
 }) // DONE
 
 // VOICE CHANNEL UPDATE (USER)
-client.on('voiceStateUpdate', (oldState, newState) => {
+client.on('voiceStateUpdate', async(oldState, newState) => {
+  if(!client.guilds.cache.get(newState.guild.id)) return;
   guild.findOne({ guildId: oldState.guild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
     const newMember = newState.guild.members.cache.get(newState.id)
     const channel = newState.guild.channels.cache.get(newState.channel?.id ?? newState.channelId)
@@ -640,8 +670,10 @@ client.on('voiceStateUpdate', (oldState, newState) => {
 }) // DONE
 
 // GUILD UPDATE
-client.on('guildUpdate', (oldGuild, newGuild) => {
+client.on('guildUpdate', async(oldGuild, newGuild) => {
+  if(!client.guilds.cache.get(newGuild.id)) return;
   guild.findOne({ guildId: newGuild.id }, async (err, data) => {
+    if (err) return console.log(err)
     if (!data.logsChannel) return
 
     const user = await newGuild.fetchAuditLogs({

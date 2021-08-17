@@ -1,15 +1,12 @@
 const Discord = require('discord.js')
 const client = require('../index')
-const Guild = require('../models/guild')
+const guildSchema = require('../models/guild')
 
 client.on('guildCreate', async (guild) => {
   // Finding A Channel In The Guild To Send A Message
+  let channelToSendTo;
   guild.channels.cache.forEach((channel) => {
-    if (
-      channel.type === 'GUILD_TEXT' &&
-      !channelToSendTo &&
-      channel.permissionsFor(guild.me).has('SEND_MESSGES')
-    ) {
+    if (channel.type === 'GUILD_TEXT' && !channelToSendTo && channel.permissionsFor(guild.me).has('SEND_MESSGES')) {
       channelToSendTo = channel
     }
   })
@@ -26,22 +23,28 @@ client.on('guildCreate', async (guild) => {
     channelToSendTo.send({ embeds: [botWelcomeEmbed] })
   }
   // Creating a guild schema
-  const newGuild = await Guild.create({
-    guildId: guild.id,
-    language: 'en'
-  })
-  await newGuild.save()
+  const guildCheck = await guildSchema.findOne({ guildId: guild.id })
+  if (!guildCheck) {
+    const newGuild = await guildSchema.create({
+      guildId: guild.id,
+      language: 'en',
+      prefix: 'p',
+      tickets: 0,
+      pot: 0
+    })
+    await newGuild.save()
+  }
 
   // LOGGING IT IN DEV CHANNEL
-  const devLogsChannel = await client.channel.cache.get('874853711049031740')
+  const devLogsChannel = await client.channels.cache.get('876659721732513792')
 
   const newGuildEmbed = new Discord.MessageEmbed()
     .setTitle('Guild Joined')
     .setColor('GREEN')
     .setAuthor(`Guild: ${guild.name}`, guild.iconURL({ dynamic: true }))
-    .setDescription(`**__New *Guild Count:__*** ${client.guilds.cache.size}\n` +
-      `**__New *Channel Count:__*** ${client.channels.cache.size}\n` +
-      `**__New *Member Count:__*** ${client.members.cache.size}\n`)
+    .setDescription(`**__New Guild Count:__** ${client.guilds.cache.size}\n` +
+      `**__New Channel Count:__** ${client.channels.cache.size}\n` +
+      `**__New Member Count:__** ${client.users.cache.size}\n`)
     .setFooter('Joined')
     .setTimestamp()
 
