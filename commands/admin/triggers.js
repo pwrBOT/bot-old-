@@ -71,13 +71,13 @@ module.exports = {
           const filter = data.triggers.filter(e => e.trigger !== trigger)
           data.triggers = filter
         }
-        const successREmbed = new discord.MessageEmbed()
+        const successEmbed = new discord.MessageEmbed()
           .setTitle('Trigger Succesfully Removed')
           .setDescription(`${message.author.tag} has removed a trigger\nTrigger: \`${arg[0].slice(1).trim()}\``)
           .setFooter(message.author.tag, message.author.displayAvatarURL({ dynamic: true }))
           .setTimestamp()
           .setColor('RED')
-        data.save().then(message.channel.send({ embeds: [successREmbed] }))
+        data.save().then(message.channel.send({ embeds: [successEmbed] }))
       } else {
         return message.channel.send('You must either state add or remove!')
       }
