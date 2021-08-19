@@ -1,27 +1,68 @@
-const { MessageEmbed } = require('discord.js')
-const branding = require('../../config.json').branding
-
 module.exports = {
-  name: 'clear',
-  aliases: ['löschen'],
-  description: 'Deletes an amount of messages',
+    name: 'clear',
+    aliases: ['delete', 'purge'],
+    cooldown: 5,
+    description: 'Deletes an amount of messages',
+    botperms: ['MANAGE_MESSAGES'],
 
-  run: async (client, message, args, lang) => {
-    if (!args[0]) return message.reply(`${lang.MIN_ONE_MSG_DELETE}`)
-    if (isNaN(args[0])) return message.reply(`${lang.ENTER_A_NUMBER}`)
-    if (args[0] > 99) return message.reply(`${lang.NUMBER_UNDER_100}`)
-    if (args[0] < 1) return message.reply(`${lang.AMOUNT_OF_MESSAGES}`)
+    run: async (_, message, args) => {
+        const member = message.mentions.members.first()
+        const msgs = message.channel.messages.fetch()
 
-    const embed = new MessageEmbed()
-      .setTitle(`✅ ${args[0]} ${lang.DELETED_MSG}`)
-      .setFooter(`${branding}`)
-      .setTimestamp()
-      .setColor('GREEN')
+        // members messages
+        if (member) {
+            if (!args[1]) {
+                const userMsgs = (await msgs).filter((m) => m.author.id === member.id)
 
-    await message.channel.messages.fetch({ limit: (Number(args[0]) + 1) }).then(async (messages) => {
-      message.channel.bulkDelete(messages)
-      const sendEmbed = await message.channel.send({ embeds: [embed] })
-      setTimeout(async () => sendEmbed.delete(), 3000)
-    })
-  }
+                await message.channel.bulkDelete(userMsgs);
+                message.channel.send(`${member}'s messages have been deleted`)
+            }
+
+        // bots messages
+        } else if (args[0].toLowerCase() === 'bot' || args[0].toLowerCase() === 'bots') {
+            const botMsgs = (await msgs).filter((m) => m.author.bot === true)
+
+            await message.channel.bulkDelete(botMsgs);
+            message.channel.send(`All bots messages have been deleted`)
+
+        // humans messages
+        } else if (args[0].toLowerCase() === 'human' || args[0].toLowerCase() === 'humans') {
+            const humanMsgs = (await msgs).filter((m) => m.author.bot === false)
+
+            await message.channel.bulkDelete(humanMsgs);
+            message.channel.send(`All humans messages have been deleted`)
+
+        // channel as a whole
+        } else if (args[0].toLowerCase() === 'channel') {
+            if (!message.member.permissions.has('MANAGE_CHANNELS')) return message.channel.send('You dont have the correct permissions for this command!');
+
+            if (!message.guild.me.permissions.has('MANAGE_CHANNELS')) return message.channel.send('I dont have `MANAGE_CHANNELS` permissions which are required for this feature!');
+
+            const nukeChannel = message.channel;
+            if (!nukeChannel.deletable) return message.reply('Channel is not deletable! May be because I dont have the correct permissions!')
+
+            await nukeChannel.clone().catch(err => console.log(err));
+            await nukeChannel.delete().catch(err => console.log(err));
+
+        // else just check and delete an amount of messages in the channel
+        } else {
+            // if no args[0] return
+            if (!args[0]) return message.channel.send('Please specify how many messages to clear (1 - 100)')
+
+            // if args[0] is NaN return
+            if (isNaN(args[0])) return message.channel.send('Numbers or a member only!')
+
+            // if args[0] is > 100 return this is because thats the max
+            if (parseInt(args[0]) > 100) return message.channel.send('Minimum: 1, Maximum: 100')
+
+            // if args[0] is > 100 return this is because thats the min
+            if (parseInt(args[0]) < 1) return message.channel.send('Minimum: 1, Maximum: 100');
+
+
+            await message.channel
+                .bulkDelete(parseInt(args[0]))
+                .catch((err) => console.log(err));
+            message.channel.send(`Deleted ${Number(args[0])} messages successfully`)
+        }
+    }
 }

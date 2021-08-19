@@ -20,8 +20,8 @@ module.exports = {
 
     await message.channel.send({ embeds: [embed] })
     let timer = 5
-    var interval = setInterval(() => {
-      if (timer == 0) {
+    const interval = setInterval(() => {
+      if (timer === 0) {
         clearInterval(interval)
         message.channel.send('Restaaaaaaaart!')
         exec('forever restartall')

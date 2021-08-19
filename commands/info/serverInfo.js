@@ -2,22 +2,22 @@ const { MessageEmbed } = require('discord.js')
 const moment = require('moment')
 
 module.exports = {
-    name: 'serverinfo',
-    aliases: ['server', 'guildinfo'],
-    description: 'Gives info about the server',
-    cooldown: 60,
+  name: 'serverinfo',
+  aliases: ['server', 'guildinfo'],
+  description: 'Gives info about the server',
+  cooldown: 60,
 
-    run: async (client, message, args) => {
-        const vanityCode = message.guild.vanityURLCode
-        let vanityInvite = `https://discord.gg/${vanityCode}`
-        if (vanityCode === null) vanityInvite = 'No Custom URL'
-        const roles = message.guild.roles.cache.filter(r => r.id !== message.guild.id).map(role => role.toString())
-        const embed = new MessageEmbed()
-            .setTimestamp()
-            .setTitle('**Server Information**')
-            .setColor(message.guild.me.displayHexColor)
-            .setThumbnail(message.guild.iconURL({ dynamic: true }))
-            .setDescription('__***GENERAL***__\n' +
+  run: async (client, message, args) => {
+    const vanityCode = message.guild.vanityURLCode
+    let vanityInvite = `https://discord.gg/${vanityCode}`
+    if (vanityCode === null) vanityInvite = 'No Custom URL'
+    const roles = message.guild.roles.cache.filter(r => r.id !== message.guild.id).map(role => role.toString())
+    const embed = new MessageEmbed()
+      .setTimestamp()
+      .setTitle('**Server Information**')
+      .setColor(message.guild.me.displayHexColor)
+      .setThumbnail(message.guild.iconURL({ dynamic: true }))
+      .setDescription('__***GENERAL***__\n' +
                 `<:8917blurpleticket:874505961010765854> | **Server Name:** ${message.guild.name}\n` +
                 `<:cal:876729965297692672> | **Created At:** ${moment(message.guild.createdTimestamp).format('LLL')} | \`${moment(message.guild.createdTimestamp).fromNow()}\`\n` +
                 `<:8512blurplelink:874505960427773974> | **Vanity Link:** ${vanityInvite}\n` +
@@ -45,6 +45,6 @@ module.exports = {
                 '__***ROLES***__\n' +
                 `<:role:876918711120986223> | **Role Count:** ${message.guild.roles.cache.size.toString()}\n` +
                 `<:2047blurplelibrary:874505959190442035> | **All Roles:** \n\n${roles.length < 15 ? roles.join('|') : roles.length > 15 ? `${roles.slice(0, 15).join(' | ')} | \`+ ${roles.length - 15} roles...\`` : 'None'}`)
-        message.channel.send({ embeds: [embed] })
-    }
+    message.channel.send({ embeds: [embed] })
+  }
 }

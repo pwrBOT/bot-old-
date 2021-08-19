@@ -1,4 +1,4 @@
-const { Discord, MessageEmbed, client } = require('discord.js')
+const { MessageEmbed } = require('discord.js')
 const branding = require('../../config.json').branding
 
 module.exports = {
@@ -16,7 +16,7 @@ module.exports = {
     let reason = args.slice(1).join(' ')
     if (!reason) reason = 'No reason given'
     if (!mentionedUser) return interaction.editReply('The User mentioned is not on the server.')
-    if (!args[0]) return interaction.editReply('You have to mention a user to kick. Example: \`p kick @user reason\`')
+    if (!args[0]) return interaction.editReply('You have to mention a user to kick. Example: `p kick @user reason`')
     if (interaction.member.roles.highest.position <= mentionedUser.roles.highest.position) return interaction.channel.send('Sorry but you have to have higher roles then this person to use this command on them!')
 
     const kickEmbed = new MessageEmbed()

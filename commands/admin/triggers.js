@@ -11,6 +11,7 @@ module.exports = {
 
   run: async (client, message, args) => {
     Guild.findOne({ guildId: message.guild.id }, async (err, data) => {
+      if (err) return console.log(err)
       if (!args[0]) {
         if (!data || !data.triggers) return message.reply('There are no triggers yet!')
         const triggersEmbed = new discord.MessageEmbed()
@@ -30,7 +31,7 @@ module.exports = {
       if (!arg[0]) return message.channel.send('You must enter a trigger!')
       const trigger = arg[0].slice(1).toLowerCase().trim()
 
-      if (AddRemove == 'add') {
+      if (AddRemove === 'add') {
         if (!arg[1]) return message.channel.send('You must enter a response!')
         const response = arg[1].toLowerCase().trim()
 
@@ -58,7 +59,7 @@ module.exports = {
           .setTimestamp()
           .setColor('GREEN')
         data.save().then(message.channel.send({ embeds: [successEmbed] }))
-      } else if (AddRemove == 'remove') {
+      } else if (AddRemove === 'remove') {
         if (!data) {
           return message.channel.send('There aren\'t any triggers yet!')
         } else {
@@ -85,4 +86,4 @@ module.exports = {
   }
 }
 
-// WTF IS THIS???????
+// WTF IS THIS??????? Um its triggers aka like custom commands

@@ -1,13 +1,13 @@
 const client = require('../index')
-const Discord = require('discord.js')
-const guild = require('../models/guild')
+const { MessageEmbed } = require('discord.js')
+const Guild = require('../models/guild')
 // ALL DONE | LOG CHANNEL = logsChannel |
 // _______________________________________________________________________________________________
 // CHANNEL LOGS
 // CHANNEL CREATE
-client.on('channelCreate', async(channel) => {
-  if(!client.guilds.cache.get(channel.guild.id)) return;
-  guild.findOne({ guildId: channel.guild.id }, async (err, data) => {
+client.on('channelCreate', async (channel) => {
+  if (!client.guilds.cache.get(channel.guild.id)) return
+  Guild.findOne({ guildId: channel.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await channel.guild.fetchAuditLogs({
@@ -15,7 +15,7 @@ client.on('channelCreate', async(channel) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('CHANNEL CREATED')
       .setDescription(`**Creator -> <@${entry.id}> (${entry.id})**\n**Name Of Channel ->** ${channel.name}\n**ID Of Channel ->** ${channel.id}\n**Channel Type ->** ${channel.type}`)
       .setColor('YELLOW')
@@ -25,9 +25,9 @@ client.on('channelCreate', async(channel) => {
   })
 }) // DONE
 // CHANNEL DELETE
-client.on('channelDelete', async(channel) => {
-  if(!client.guilds.cache.get(channel.guild.id)) return;
-  guild.findOne({ guildId: channel.guild.id }, async (err, data) => {
+client.on('channelDelete', async (channel) => {
+  if (!client.guilds.cache.get(channel.guild.id)) return
+  Guild.findOne({ guildId: channel.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await channel.guild.fetchAuditLogs({
@@ -35,7 +35,7 @@ client.on('channelDelete', async(channel) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('CHANNEL DELETED')
       .setDescription(`**Deleter -> <@${entry.id}> (${entry.id})**\n**Name Of Channel ->** ${channel.name}\n**ID Of Channel ->** ${channel.id}\n**Channel Type ->** ${channel.type}`)
       .setColor('RED')
@@ -48,9 +48,9 @@ client.on('channelDelete', async(channel) => {
 
 // THREAD LOGS
 // THREAD CREATE
-client.on('threadCreate', async(thread) => {
-  if(!client.guilds.cache.get(thread.guild.id)) return;
-  guild.findOne({ guildId: thread.guild.id }, async (err, data) => {
+client.on('threadCreate', async (thread) => {
+  if (!client.guilds.cache.get(thread.guild.id)) return
+  Guild.findOne({ guildId: thread.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await thread.guild.fetchAuditLogs({
@@ -58,7 +58,7 @@ client.on('threadCreate', async(thread) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('THREAD CREATED')
       .setDescription(`**Creator -> <@${entry.id}> (${entry.id})**\n**Name Of Thread ->** ${thread.name}\n**ID Of Thread ->** ${thread.id}`)
       .setColor('YELLOW')
@@ -68,9 +68,9 @@ client.on('threadCreate', async(thread) => {
   })
 }) // DONE
 // THREAD DELETE
-client.on('threadDelete', async(thread) => {
-  if(!client.guilds.cache.get(thread.guild.id)) return;
-  guild.findOne({ guildId: thread.guild.id }, async (err, data) => {
+client.on('threadDelete', async (thread) => {
+  if (!client.guilds.cache.get(thread.guild.id)) return
+  Guild.findOne({ guildId: thread.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await thread.guild.fetchAuditLogs({
@@ -78,7 +78,7 @@ client.on('threadDelete', async(thread) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('THREAD DELETED')
       .setDescription(`**Deleter -> <@${entry.id}> (${entry.id})**\n**Name Of Thread ->** ${thread.name}\n**ID Of Thread ->** ${thread.id}`)
       .setColor('RED')
@@ -91,9 +91,9 @@ client.on('threadDelete', async(thread) => {
 
 // EMOJI/STICKER LOGS
 // EMOJI CREATE
-client.on('emojiCreate', async(emoji) => {
-  if(!client.guilds.cache.get(emoji.guild.id)) return;
-  guild.findOne({ guildId: emoji.guild.id }, async (err, data) => {
+client.on('emojiCreate', async (emoji) => {
+  if (!client.guilds.cache.get(emoji.guild.id)) return
+  Guild.findOne({ guildId: emoji.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data || !data.logsChannel) return
     const user = await emoji.guild.fetchAuditLogs({
@@ -101,7 +101,7 @@ client.on('emojiCreate', async(emoji) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('EMOJI CREATED')
       .setDescription(`**Creator -> <@${entry.id}> (${entry.id})**\n**Emoji ->** ${emoji}\n**Name Of Emoji ->** ${emoji.name}\n**ID Of Emoji ->** ${emoji.id}`)
       .setColor('YELLOW')
@@ -111,9 +111,9 @@ client.on('emojiCreate', async(emoji) => {
   })
 }) // DONE
 // EMOJI DELETE
-client.on('emojiDelete', async(emoji) => {
-  if(!client.guilds.cache.get(emoji.guild.id)) return;
-  guild.findOne({ guildId: emoji.guild.id }, async (err, data) => {
+client.on('emojiDelete', async (emoji) => {
+  if (!client.guilds.cache.get(emoji.guild.id)) return
+  Guild.findOne({ guildId: emoji.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await emoji.guild.fetchAuditLogs({
@@ -121,7 +121,7 @@ client.on('emojiDelete', async(emoji) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('EMOJI DELETED')
       .setDescription(`**Deleter -> <@${entry.id}> (${entry.id})**\n**Emoji ->** ${emoji.url}\n**Name Of Emoji ->** ${emoji.name}\n**ID Of Emoji ->** ${emoji.id}`)
       .setColor('RED')
@@ -131,9 +131,9 @@ client.on('emojiDelete', async(emoji) => {
   })
 }) // DONE
 // STICKER CREATE
-client.on('stickerCreate', async(sticker) => {
-  if(!client.guilds.cache.get(sticker.guild.id)) return;
-  guild.findOne({ guildId: sticker.guild.id }, async (err, data) => {
+client.on('stickerCreate', async (sticker) => {
+  if (!client.guilds.cache.get(sticker.guild.id)) return
+  Guild.findOne({ guildId: sticker.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await sticker.guild.fetchAuditLogs({
@@ -141,7 +141,7 @@ client.on('stickerCreate', async(sticker) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('STICKER CREATED')
       .setAuthor('Sticker ->')
       .setThumbnail(sticker.url)
@@ -153,9 +153,9 @@ client.on('stickerCreate', async(sticker) => {
   })
 }) // DONE
 // STICKER DELETE
-client.on('stickerDelete', async(sticker) => {
-  if(!client.guilds.cache.get(sticker.guild.id)) return;
-  guild.findOne({ guildId: sticker.guild.id }, async (err, data) => {
+client.on('stickerDelete', async (sticker) => {
+  if (!client.guilds.cache.get(sticker.guild.id)) return
+  Guild.findOne({ guildId: sticker.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await sticker.guild.fetchAuditLogs({
@@ -163,7 +163,7 @@ client.on('stickerDelete', async(sticker) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('STICKER DELETED')
       .setAuthor('Sticker ->')
       .setThumbnail(sticker.url)
@@ -178,13 +178,13 @@ client.on('stickerDelete', async(sticker) => {
 
 // MEMBER LOGS
 // MEMBER JOIN
-client.on('guildMemberAdd', async(member) => {
-  if(!client.guilds.cache.get(member.guild.id)) return;
-  guild.findOne({ guildId: member.guild.id }, async (err, data) => {
+client.on('guildMemberAdd', async (member) => {
+  if (!client.guilds.cache.get(member.guild.id)) return
+  Guild.findOne({ guildId: member.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('MEMBER JOINED')
       .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
       .setDescription(`**Member -> ${member.user.tag} (${member.user.id})**`)
@@ -195,13 +195,13 @@ client.on('guildMemberAdd', async(member) => {
   })
 }) // DONE
 // MEMBER LEAVE
-client.on('guildMemberRemove', async(member) => {
-  if(!client.guilds.cache.get(member.guild.id)) return;
-  guild.findOne({ guildId: member.guild.id }, async (err, data) => {
+client.on('guildMemberRemove', async (member) => {
+  if (!client.guilds.cache.get(member.guild.id)) return
+  Guild.findOne({ guildId: member.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('MEMBER LEFT')
       .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
       .setDescription(`**Member -> ${member.user.tag} (${member.user.id})**`)
@@ -213,8 +213,8 @@ client.on('guildMemberRemove', async(member) => {
 }) // DONE
 // MEMBER BAN
 client.on('guildBanAdd', async (member) => {
-  if(!client.guilds.cache.get(member.guild.id)) return;
-  guild.findOne({ guildId: member.guild.id }, async (err, data) => {
+  if (!client.guilds.cache.get(member.guild.id)) return
+  Guild.findOne({ guildId: member.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await member.guild.fetchAuditLogs({
@@ -222,10 +222,9 @@ client.on('guildBanAdd', async (member) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('MEMBER BANNED')
       .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
-      .setDescription(`**Banner -> <@${entry.id}> (${entry.id})**\n**Name Of Banned Member ->** ${member.user.tag}\n**ID Of Banned Member ->** ${member.user.id}\n**Reason For Ban ->** ${reason}`)
       .setColor('RED')
       .setTimestamp()
 
@@ -235,9 +234,9 @@ client.on('guildBanAdd', async (member) => {
   })
 }) // DONE
 // MEMBER UNBAN
-client.on('guildBanRemove', async(member) => {
-  if(!client.guilds.cache.get(member.guild.id)) return;
-  guild.findOne({ guildId: member.guild.id }, async (err, data) => {
+client.on('guildBanRemove', async (member) => {
+  if (!client.guilds.cache.get(member.guild.id)) return
+  Guild.findOne({ guildId: member.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await member.guild.fetchAuditLogs({
@@ -245,7 +244,7 @@ client.on('guildBanRemove', async(member) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('MEMBER UNBANNED')
       .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
       .setDescription(`**Unbanner -> <@${entry.id}> (${entry.id})**\n**Name Of Unbanned Member ->** ${member.user.tag}\n**ID Of Unbanned Member ->** ${member.user.id}`)
@@ -259,9 +258,9 @@ client.on('guildBanRemove', async(member) => {
 
 // ROLE LOGS
 // ROLE CREATE
-client.on('roleCreate', async(role) => {
-  if(!client.guilds.cache.get(role.guild.id)) return;
-  guild.findOne({ guildId: role.guild.id }, async (err, data) => {
+client.on('roleCreate', async (role) => {
+  if (!client.guilds.cache.get(role.guild.id)) return
+  Guild.findOne({ guildId: role.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await role.guild.fetchAuditLogs({
@@ -269,7 +268,7 @@ client.on('roleCreate', async(role) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('ROLE CREATED')
       .setDescription(`**Creator -> <@${entry.id}> (${entry.id})**\n**Name Of Role ->** ${role.name}\n**ID Of Role ->** ${role.id}`)
       .setColor('YELLOW')
@@ -280,8 +279,8 @@ client.on('roleCreate', async(role) => {
 }) // DONE
 // ROLE DELETE
 client.on('roleDelete', async (role) => {
-  if(!await client.guilds.cache.get(role.guild.id)) return;
-  guild.findOne({ guildId: role.guild.id }, async (err, data) => {
+  if (!await client.guilds.cache.get(role.guild.id)) return
+  Guild.findOne({ guildId: role.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await role.guild.fetchAuditLogs({
@@ -289,7 +288,7 @@ client.on('roleDelete', async (role) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('ROLE DELETED')
       .setDescription(`**Deleter -> <@${entry.id}> (${entry.id})**\n**Name Of Role ->** ${role.name}\n**ID Of Role ->** ${role.id}`)
       .setColor('RED')
@@ -302,13 +301,13 @@ client.on('roleDelete', async (role) => {
 
 // MESSAGE LOGS
 // MESSAGE DELETE
-client.on('messageDelete', async(message) => {
-  if(!client.guilds.cache.get(message.guild.id)) return;
-  guild.findOne({ guildId: message.guild.id }, async (err, data) => {
+client.on('messageDelete', async (message) => {
+  if (!client.guilds.cache.get(message.guild.id)) return
+  Guild.findOne({ guildId: message.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('MESSAGE DELETED')
       .setDescription(`**Name Of Author ->** ${message.author.tag}\n**ID Of Author ->** ${message.author.id}\n**Message Content ->** \n\`\`\`${message.content}\`\`\``)
       .setColor('YELLOW')
@@ -320,8 +319,8 @@ client.on('messageDelete', async(message) => {
 
 // MESSAGE BULK DELETE
 client.on('messageDeleteBulk', async (channel, messages) => {
-  if(!client.guilds.cache.get(channel.guild.id)) return;
-  guild.findOne({ guildId: channel.guild.id }, async (err, data) => {
+  if (!client.guilds.cache.get(channel.guild.id)) return
+  Guild.findOne({ guildId: channel.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await channel.guild.fetchAuditLogs({
@@ -329,7 +328,7 @@ client.on('messageDeleteBulk', async (channel, messages) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    const logsembed = new Discord.MessageEmbed()
+    const logsembed = new MessageEmbed()
       .setTitle('MESSAGE BULK DELETED')
       .setDescription(`**Deleter -> <@${entry.id}> (${entry.id})**\n**Channel Messsages Were Deleted In ->** ${channel.name}\n**Messsage Deleted Count ->** ${messages.size}`)
       .setColor('RED')
@@ -343,9 +342,9 @@ client.on('messageDeleteBulk', async (channel, messages) => {
 // LOGGING UPDATES (ROLES, CHANNELS, EMOJIS, USERS, ETC)
 
 // CHANNEL UPDATE
-client.on('channelUpdate', async(oldChannel, newChannel) => {
-  if(!client.guilds.cache.get(newChannel.guild.id)) return;
-  guild.findOne({ guildId: oldChannel.guild.id }, async (err, data) => {
+client.on('channelUpdate', async (oldChannel, newChannel) => {
+  if (!client.guilds.cache.get(newChannel.guild.id)) return
+  Guild.findOne({ guildId: oldChannel.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await oldChannel.guild.fetchAuditLogs({
@@ -353,8 +352,8 @@ client.on('channelUpdate', async(oldChannel, newChannel) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    if (oldChannel.name != newChannel.name) {
-      const channelNameEmbed = new Discord.MessageEmbed()
+    if (oldChannel.name !== newChannel.name) {
+      const channelNameEmbed = new MessageEmbed()
         .setTitle('CHANNEL NAME UPDATE')
         .setDescription(`**Updater -> <@${entry.id}> (${entry.id})**\n**Old Name ->** ${oldChannel.name}\n**New Name ->** ${newChannel.name}`)
         .setColor('RED')
@@ -363,8 +362,8 @@ client.on('channelUpdate', async(oldChannel, newChannel) => {
       client.channels.cache.get(data.logsChannel).send({ embeds: [channelNameEmbed] })
     }
 
-    if (oldChannel.topic != newChannel.topic) {
-      const channelTopicEmbed = new Discord.MessageEmbed()
+    if (oldChannel.topic !== newChannel.topic) {
+      const channelTopicEmbed = new MessageEmbed()
         .setTitle('CHANNEL TOPIC UPDATE')
         .setDescription(`**Updater -> <@${entry.id}> (${entry.id})**\n**Old Topic ->** ${oldChannel.topic}\n**New Topic ->** ${newChannel.topic}`)
         .setColor('YELLOW')
@@ -372,8 +371,8 @@ client.on('channelUpdate', async(oldChannel, newChannel) => {
 
       client.channels.cache.get(data.logsChannel).send({ embeds: [channelTopicEmbed] })
     }
-    if (oldChannel.rtcRegion != newChannel.rtcRegion) {
-      const channelRegionEmbed = new Discord.MessageEmbed()
+    if (oldChannel.rtcRegion !== newChannel.rtcRegion) {
+      const channelRegionEmbed = new MessageEmbed()
         .setTitle('CHANNEL REGION UPDATE')
         .setDescription(`**Updater -> <@${entry.id}> (${entry.id})**\n**Old Region ->** ${oldChannel.rtcRegion}\n**New Region ->** ${newChannel.rtcRegion}`)
         .setColor('YELLOW')
@@ -382,8 +381,8 @@ client.on('channelUpdate', async(oldChannel, newChannel) => {
       client.channels.cache.get(data.logsChannel).send({ embeds: [channelRegionEmbed] })
     }
 
-    if (oldChannel.parentId != newChannel.parentId) {
-      const channelCatEmbed = new Discord.MessageEmbed()
+    if (oldChannel.parentId !== newChannel.parentId) {
+      const channelCatEmbed = new MessageEmbed()
         .setTitle('CHANNEL CATEGORY UPDATE')
         .setDescription(`**Updater -> <@${entry.id}> (${entry.id})**\n**Old Category ->** <#${oldChannel.parentId}>\n**New Category ->** <#${newChannel.parentId}>`)
         .setColor('RED')
@@ -391,8 +390,8 @@ client.on('channelUpdate', async(oldChannel, newChannel) => {
 
       client.channels.cache.get(data.logsChannel).send({ embeds: [channelCatEmbed] })
     }
-    if (oldChannel.rateLimitPerUser != newChannel.rateLimitPerUser) {
-      const channelCatEmbed = new Discord.MessageEmbed()
+    if (oldChannel.rateLimitPerUser !== newChannel.rateLimitPerUser) {
+      const channelCatEmbed = new MessageEmbed()
         .setTitle('CHANNEL SLOWMODE UPDATE')
         .setDescription(`**Updater -> <@${entry.id}> (${entry.id})**\n**Old Rate Limit ->** 1 Message ${oldChannel.rateLimitPerUser} Seconds\n**New Category ->** 1 Message ${newChannel.rateLimitPerUser} Seconds`)
         .setColor('RED')
@@ -404,9 +403,9 @@ client.on('channelUpdate', async(oldChannel, newChannel) => {
 }) // DONE
 
 // ROLE UPDATE
-client.on('roleUpdate', async(oldRole, newRole) => {
-  if(!client.guilds.cache.get(newRole.guild.id)) return;
-  guild.findOne({ guildId: oldRole.guild.id }, async (err, data) => {
+client.on('roleUpdate', async (oldRole, newRole) => {
+  if (!client.guilds.cache.get(newRole.guild.id)) return
+  Guild.findOne({ guildId: oldRole.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await oldRole.guild.fetchAuditLogs({
@@ -414,8 +413,8 @@ client.on('roleUpdate', async(oldRole, newRole) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    if (oldRole.name != newRole.name) {
-      const roleNameEmbed = new Discord.MessageEmbed()
+    if (oldRole.name !== newRole.name) {
+      const roleNameEmbed = new MessageEmbed()
         .setTitle('ROLE NAME UPDATE')
         .setDescription(`**Updater -> <@${entry.id}> (${entry.id})**\n**Old Name ->** ${oldRole.name}\n**New Name ->** ${newRole.name}`)
         .setColor('YELLOW')
@@ -424,10 +423,10 @@ client.on('roleUpdate', async(oldRole, newRole) => {
       client.channels.cache.get(data.logsChannel).send({ embeds: [roleNameEmbed] })
     }
 
-    if (oldRole.color != newRole.color) {
+    if (oldRole.color !== newRole.color) {
       const url1 = `https://www.color-hex.com/color/${oldRole.hexColor.slice(1)}`
       const url2 = `https://www.color-hex.com/color/${newRole.hexColor.slice(1)}`
-      const roleColorEmbed = new Discord.MessageEmbed()
+      const roleColorEmbed = new MessageEmbed()
         .setTitle('ROLE COLOR UPDATE')
         .setDescription(`**Updater -> <@${entry.id}> (${entry.id})**\n**Old Color ->** ${oldRole.color} [${oldRole.hexColor}](${url1})\n**New Color ->** ${newRole.color} [${newRole.hexColor}](${url2})`)
         .setColor('GREEN')
@@ -435,8 +434,8 @@ client.on('roleUpdate', async(oldRole, newRole) => {
       client.channels.cache.get(data.logsChannel).send({ embeds: [roleColorEmbed] })
     }
 
-    if (oldRole.permissions.bitfield != newRole.permissions.bitfield) {
-      const rolePermEmbed = new Discord.MessageEmbed()
+    if (oldRole.permissions.bitfield !== newRole.permissions.bitfield) {
+      const rolePermEmbed = new MessageEmbed()
         .setTitle('ROLE PERM UPDATE')
         .setColor('RED')
         .setDescription(`**Updater -> <@${entry.id}> (${entry.id})**\n**Role ->** <@&${newRole.id}> (${newRole.id})`)
@@ -448,9 +447,9 @@ client.on('roleUpdate', async(oldRole, newRole) => {
 }) // DONE
 
 // EMOJI UPDATE
-client.on('emojiUpdate', async(oldEmoji, newEmoji) => {
-  if(!client.guilds.cache.get(newEmoji.guild.id)) return;
-  guild.findOne({ guildId: oldEmoji.guild.id }, async (err, data) => {
+client.on('emojiUpdate', async (oldEmoji, newEmoji) => {
+  if (!client.guilds.cache.get(newEmoji.guild.id)) return
+  Guild.findOne({ guildId: oldEmoji.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await oldEmoji.guild.fetchAuditLogs({
@@ -458,8 +457,8 @@ client.on('emojiUpdate', async(oldEmoji, newEmoji) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    if (oldEmoji.name != newEmoji.name) {
-      const emojiNameEmbed = new Discord.MessageEmbed()
+    if (oldEmoji.name !== newEmoji.name) {
+      const emojiNameEmbed = new MessageEmbed()
         .setTitle('EMOJI NAME UPDATE')
         .setDescription(`**Updater -> <@${entry.id}> (${entry.id})**\n**Old Name ->** ${oldEmoji.name}\n**New Name ->** ${newEmoji.name}`)
         .setColor('YELLOW')
@@ -471,9 +470,9 @@ client.on('emojiUpdate', async(oldEmoji, newEmoji) => {
 }) // DONE
 
 // STICKER UPDATE
-client.on('stickerUpdate', async(oldSticker, newSticker) => {
-  if(!client.guilds.cache.get(newSticker.guild.id)) return;
-  guild.findOne({ guildId: oldSticker.guild.id }, async (err, data) => {
+client.on('stickerUpdate', async (oldSticker, newSticker) => {
+  if (!client.guilds.cache.get(newSticker.guild.id)) return
+  Guild.findOne({ guildId: oldSticker.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await oldSticker.guild.fetchAuditLogs({
@@ -481,8 +480,8 @@ client.on('stickerUpdate', async(oldSticker, newSticker) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    if (oldSticker.description != newSticker.description) {
-      const stickerDescriptionEmbed = new Discord.MessageEmbed()
+    if (oldSticker.description !== newSticker.description) {
+      const stickerDescriptionEmbed = new MessageEmbed()
         .setTitle('STICKER DESCRIPTION UPDATE')
         .setDescription(`**Updater -> <@${entry.id}> (${entry.id})**\n**Old Description ->** ${oldSticker.description}\n**New Description ->** ${newSticker.description}`)
         .setColor('YELLOW')
@@ -490,8 +489,8 @@ client.on('stickerUpdate', async(oldSticker, newSticker) => {
 
       client.channels.cache.get(data.logsChannel).send({ embeds: [stickerDescriptionEmbed] })
     }
-    if (oldSticker.name != newSticker.name) {
-      const stickerNameEmbed = new Discord.MessageEmbed()
+    if (oldSticker.name !== newSticker.name) {
+      const stickerNameEmbed = new MessageEmbed()
         .setTitle('STICKER NAME UPDATE')
         .setDescription(`**Updater -> <@${entry.id}> (${entry.id})**\n**Old Name ->** ${oldSticker.name}\n**New Name ->** ${newSticker.name}`)
         .setColor('YELLOW')
@@ -503,9 +502,9 @@ client.on('stickerUpdate', async(oldSticker, newSticker) => {
 }) // DONE
 
 // THREAD UPDATE
-client.on('threadUpdate', async(oldThread, newThread) => {
-  if(!client.guilds.cache.get(newThread.guild.id)) return;
-  guild.findOne({ guildId: oldThread.guild.id }, async (err, data) => {
+client.on('threadUpdate', async (oldThread, newThread) => {
+  if (!client.guilds.cache.get(newThread.guild.id)) return
+  Guild.findOne({ guildId: oldThread.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await oldThread.guild.fetchAuditLogs({
@@ -513,8 +512,8 @@ client.on('threadUpdate', async(oldThread, newThread) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    if (oldThread.name != newThread.name) {
-      const threadNameEmbed = new Discord.MessageEmbed()
+    if (oldThread.name !== newThread.name) {
+      const threadNameEmbed = new MessageEmbed()
         .setTitle('THREAD NAME UPDATE')
         .setDescription(`**Updater -> <@${entry.id}> (${entry.id})**\n**Old Name ->** ${oldThread.name}\n**New Name ->** ${newThread.name}`)
         .setColor('YELLOW')
@@ -526,11 +525,11 @@ client.on('threadUpdate', async(oldThread, newThread) => {
 }) // DONE
 
 // USER UPDATE
-client.on('guildMemberUpdate', async(old, member) => {
-  if(!client.guilds.cache.get(member.guild.id)) return;
-  if(member.user.id == client.user.id) return
+client.on('guildMemberUpdate', async (old, member) => {
+  if (!client.guilds.cache.get(member.guild.id)) return
+  if (member.user.id === client.user.id) return
   const newNick = member.guild.members.cache.get(member.user.id)
-  guild.findOne({ guildId: old.guild.id }, async (err, data) => {
+  Guild.findOne({ guildId: old.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const user = await old.guild.fetchAuditLogs({
@@ -539,7 +538,7 @@ client.on('guildMemberUpdate', async(old, member) => {
     const entry = user.executor
 
     if (!old.premiumSince && member.premiumSince) {
-      const boostEmbed = new Discord.MessageEmbed()
+      const boostEmbed = new MessageEmbed()
         .setTitle('SERVER BOOST')
         .setDescription(`**Booster ->** ${member} (${member.user.id})`)
         .setColor('PINK')
@@ -549,7 +548,7 @@ client.on('guildMemberUpdate', async(old, member) => {
 
     // Look to see if user has stopped boosted the server
     if (old.premiumSince && !member.premiumSince) {
-      const unBoostEmbed = new Discord.MessageEmbed()
+      const unBoostEmbed = new MessageEmbed()
         .setTitle('SERVER UNBOOST')
         .setDescription(`**Old Booster ->** ${member} (${member.user.id})`)
         .setColor('BLUE')
@@ -557,8 +556,8 @@ client.on('guildMemberUpdate', async(old, member) => {
       client.channels.cache.get(data.logsChannel).send({ embeds: [unBoostEmbed] })
     }
 
-    if (old.nickname != member.nickname) {
-      const nickEmbed = new Discord.MessageEmbed()
+    if (old.nickname !== member.nickname) {
+      const nickEmbed = new MessageEmbed()
         .setTitle('MEMBER NICKNAME UPDATE')
         .setDescription(`**Updater -> <@${entry.id}> (${entry.id})**\n**Member ->** ${member.user.tag} (${member.user.id})\n**Nickname ->** OLD: ${old.displayName} -> NEW: ${newNick.displayName}`)
         .setColor('YELLOW')
@@ -579,11 +578,11 @@ client.on('guildMemberUpdate', async(old, member) => {
       .map((role) => `<@&${role.id}>`)
       .join(', ')
 
-    if (rolesAdded.size != 0 || rolesRemoved.size != 0) {
-      const roleEmbed = new Discord.MessageEmbed()
+    if (rolesAdded.size !== 0 || rolesRemoved.size !== 0) {
+      const roleEmbed = new MessageEmbed()
         .setColor('RED')
         .setTimestamp()
-      if (rolesAdded.size == 0) {
+      if (rolesAdded.size === 0) {
         roleEmbed.setDescription(`**Member ->** ${member} (${member.user.id})\n**Role Removed ->** ${rolesR}`)
         roleEmbed.setTitle('ROLE REMOVED TO MEMBER')
       } else {
@@ -596,9 +595,9 @@ client.on('guildMemberUpdate', async(old, member) => {
 }) // DONE
 
 // VOICE CHANNEL UPDATE (USER)
-client.on('voiceStateUpdate', async(oldState, newState) => {
-  if(!client.guilds.cache.get(newState.guild.id)) return;
-  guild.findOne({ guildId: oldState.guild.id }, async (err, data) => {
+client.on('voiceStateUpdate', async (oldState, newState) => {
+  if (!client.guilds.cache.get(newState.guild.id)) return
+  Guild.findOne({ guildId: oldState.guild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
     const newMember = newState.guild.members.cache.get(newState.id)
@@ -606,7 +605,7 @@ client.on('voiceStateUpdate', async(oldState, newState) => {
     const oldChannel = oldState.guild.channels.cache.get(oldState.channel?.id ?? oldState.channelId)
 
     if (!oldChannel && channel) {
-      const joinEmbed = new Discord.MessageEmbed()
+      const joinEmbed = new MessageEmbed()
         .setTitle('MEMBER JOINED VC')
         .setDescription(`**${newMember} has joined ${channel}**`)
         .setColor('GREEN')
@@ -616,7 +615,7 @@ client.on('voiceStateUpdate', async(oldState, newState) => {
     }
 
     if (oldChannel && !channel) {
-      const leftEmbed = new Discord.MessageEmbed()
+      const leftEmbed = new MessageEmbed()
         .setTitle('MEMBER LEFT VC')
         .setDescription(`**${newMember} has left ${oldChannel}**`)
         .setColor('GREEN')
@@ -625,8 +624,8 @@ client.on('voiceStateUpdate', async(oldState, newState) => {
       client.channels.cache.get(data.logsChannel).send({ embeds: [leftEmbed] })
     }
 
-    if (oldChannel && channel && oldChannel != channel) {
-      const switchEmbed = new Discord.MessageEmbed()
+    if (oldChannel && channel && oldChannel !== channel) {
+      const switchEmbed = new MessageEmbed()
         .setTitle('MEMBER SWITCHED VCS')
         .setDescription(`**${newMember} has went from ${oldChannel} to ${channel}**`)
         .setColor('GREEN')
@@ -635,8 +634,8 @@ client.on('voiceStateUpdate', async(oldState, newState) => {
       client.channels.cache.get(data.logsChannel).send({ embeds: [switchEmbed] })
     }
 
-    if (oldState.serverDeaf != newState.serverDeaf) {
-      const deafEmbed = new Discord.MessageEmbed()
+    if (oldState.serverDeaf !== newState.serverDeaf) {
+      const deafEmbed = new MessageEmbed()
         .setTitle(`MEMBER HAS BEEN ${newState.serverDeaf ? '' : 'UN'}DEAFENED`)
         .setDescription(`**${newMember} was server ${newState.serverDeaf ? '' : 'un'}deafened in ${channel.toString()}**`)
         .setColor('YELLOW')
@@ -646,8 +645,8 @@ client.on('voiceStateUpdate', async(oldState, newState) => {
     }
 
     // member has been server (un)muted
-    if (oldState.serverMute != newState.serverMute) {
-      const muteEmbed = new Discord.MessageEmbed()
+    if (oldState.serverMute !== newState.serverMute) {
+      const muteEmbed = new MessageEmbed()
         .setTitle(`MEMBER HAS BEEN ${newState.serverMute ? '' : 'UN'}MUTED`)
         .setDescription(`**${newMember} was server ${newState.serverMute ? '' : 'un'}muted in ${channel.toString()}**`)
         .setColor('YELLOW')
@@ -657,8 +656,8 @@ client.on('voiceStateUpdate', async(oldState, newState) => {
     }
 
     // member has (stopped/started) streaming
-    if (oldState.streaming != newState.streaming) {
-      const streamEmbed = new Discord.MessageEmbed()
+    if (oldState.streaming !== newState.streaming) {
+      const streamEmbed = new MessageEmbed()
         .setTitle(`MEMBER HAS ${newState.streaming ? 'STARTED' : 'STOPPED'} STREAMING`)
         .setDescription(`**${newMember} has ${newState.streaming ? 'started' : 'stopped'} streaming in ${channel.toString()}**`)
         .setColor('YELLOW')
@@ -670,9 +669,9 @@ client.on('voiceStateUpdate', async(oldState, newState) => {
 }) // DONE
 
 // GUILD UPDATE
-client.on('guildUpdate', async(oldGuild, newGuild) => {
-  if(!client.guilds.cache.get(newGuild.id)) return;
-  guild.findOne({ guildId: newGuild.id }, async (err, data) => {
+client.on('guildUpdate', async (oldGuild, newGuild) => {
+  if (!client.guilds.cache.get(newGuild.id)) return
+  Guild.findOne({ guildId: newGuild.id }, async (err, data) => {
     if (err) return console.log(err)
     if (!data.logsChannel) return
 
@@ -681,8 +680,8 @@ client.on('guildUpdate', async(oldGuild, newGuild) => {
     }).then(audit => audit.entries.first())
     const entry = user.executor
 
-    if (oldGuild.name != newGuild.name) {
-      const guildNameEmbed = new Discord.MessageEmbed()
+    if (oldGuild.name !== newGuild.name) {
+      const guildNameEmbed = new MessageEmbed()
         .setTitle('GUILD NAME UPDATE')
         .setColor('RED')
         .setDescription(`**Updater ->** <@${entry.id}> (${entry.id})\n**Old Name ->** ${oldGuild.name}\n**New Name ->** ${newGuild.name}`)
@@ -690,8 +689,8 @@ client.on('guildUpdate', async(oldGuild, newGuild) => {
       client.channels.cache.get(data.logsChannel).send({ embeds: [guildNameEmbed] })
     }
 
-    if (oldGuild.premiumTier != newGuild.premiumTier) {
-      const guildTierEmbed = new Discord.MessageEmbed()
+    if (oldGuild.premiumTier !== newGuild.premiumTier) {
+      const guildTierEmbed = new MessageEmbed()
         .setTitle('GUILD BOOST TIER UPDATE')
         .setDescription(`**Server boost ${oldGuild.premiumTier < newGuild.premiumTier ? 'increased' : 'decreased'} (FROM: ${oldGuild.premiumTier} TO: ${newGuild.premiumTier})!**`)
         .setColor(`${oldGuild.premiumTier < newGuild.premiumTier ? 'GREEN' : 'RED'}`)
@@ -700,8 +699,8 @@ client.on('guildUpdate', async(oldGuild, newGuild) => {
       client.channels.cache.get(data.logsChannel).send({ embeds: [guildTierEmbed] })
     }
 
-    if (oldGuild.banner != newGuild.banner) {
-      const guildBannerEmbed = new Discord.MessageEmbed()
+    if (oldGuild.banner !== newGuild.banner) {
+      const guildBannerEmbed = new MessageEmbed()
         .setTitle('GUILD BANNER UPDATE')
         .setDescription(`**Updater ->** <@${entry.id}> (${entry.id})\n**Old Banner ->** ${oldGuild.banner || 'NONE'}\n**New Banner ->** ${newGuild.banner}`)
         .setColor('YELLOW')
@@ -710,8 +709,8 @@ client.on('guildUpdate', async(oldGuild, newGuild) => {
       client.channels.cache.get(data.logsChannel).send({ embeds: [guildBannerEmbed] })
     }
 
-    if (oldGuild.afkChannel != newGuild.afkChannel) {
-      const guildAfkEmbed = new Discord.MessageEmbed()
+    if (oldGuild.afkChannel !== newGuild.afkChannel) {
+      const guildAfkEmbed = new MessageEmbed()
         .setTitle('GUILD AFK CHANNEL UPDATE')
         .setDescription(`**Updater ->** <@${entry.id}> (${entry.id})\n**Old Channel ->** ${oldGuild.afkChannel}\n**New Channel ->** ${newGuild.afkChannel}`)
         .setColor('YELLOW')
@@ -720,8 +719,8 @@ client.on('guildUpdate', async(oldGuild, newGuild) => {
       client.channels.cache.get(data.logsChannel).send({ embeds: [guildAfkEmbed] })
     }
 
-    if (oldGuild.vanityURLCode != newGuild.vanityURLCode) {
-      const guildUrlEmbed = new Discord.MessageEmbed()
+    if (oldGuild.vanityURLCode !== newGuild.vanityURLCode) {
+      const guildUrlEmbed = new MessageEmbed()
         .setTitle('GUILD VANITY URL UPDATE')
         .setDescription(`**Updater ->** <@${entry.id}> (${entry.id})\n**Old Vanity URL ->** \`${oldGuild.vanityURLCode}\`\n**New Vanity URL ->** \`${newGuild.vanityURLCode}\``)
         .setColor('RED')

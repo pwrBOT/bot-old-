@@ -6,7 +6,7 @@ module.exports = {
   name: 'tempban',
   aliases: [''],
   description: 'Temporarily bans a user from the guild/server',
-  usage: 'p ban \`@user\` (reason) <time>',
+  usage: 'p ban `@user` (reason) <time>',
   expectedArgs: '+tempban @User Time Reason', // Optional
 
   run: async (client, message, args) => {
@@ -17,12 +17,12 @@ module.exports = {
     const time = args[1]
 
     if (message.member.roles.highest.position <= mentionedUser.roles.highest.position) return message.channel.send('Sorry but you have to have higher roles then this person to use this command on them!')
-    if (!args[0]) return message.channel.send('You have to mention a user to tempban. Example: \`p tempban @user time reason\`')
+    if (!args[0]) return message.channel.send('You have to mention a user to tempban. Example: `p tempban @user time reason`')
     if (!mentionedUser) return message.channel.send('The User mentioned is not on the server.')
     if (!mentionedUser.bannable) return message.channel.send('This user cant be banned')
     if (mentionedUser.roles.highest.position >= message.member.roles.highest.position) return message.channel.send('You cant tempban this user')
-    if (!time) return message.channel.send('You must state a time to tempban this member. Example: \`p tempban @user 7h reason\`')
-    if (!reason) return message.channel.send('You must state a reason to tempban this member. Example: \`p tempban @user 7h reason\`')
+    if (!time) return message.channel.send('You must state a time to tempban this member. Example: `p tempban @user 7h reason`')
+    if (!reason) return message.channel.send('You must state a reason to tempban this member. Example: `p tempban @user 7h reason`')
 
     const banEmbed = new MessageEmbed()
       .setTitle('⛔️ User temporary banned')
@@ -47,10 +47,10 @@ module.exports = {
     await mentionedUser.ban({
       hours: time,
       reason: reason
-    }).catch(err => console.log(`I was unable to ban user: ${mentionedUser.user.username}!`))
+    }).catch(err => console.log(`I was unable to ban user: ${mentionedUser.user.username}! \n ERR: ${err}`))
 
-    await mentionedUser.send({ embeds: [banEmbed] }).catch(err => console.log(`I was unable to message user: ${mentionedUser.user.username} about his temp ban.`))
-    await message.channel.send({ embeds: [banEmbed] }).catch(err => console.log(`I was unable to send the message into: ${message.channel}`))
+    await mentionedUser.send({ embeds: [banEmbed] }).catch(err => console.log(`I was unable to message user: ${mentionedUser.user.username} about his temp ban. \n ERR: ${err}`))
+    await message.channel.send({ embeds: [banEmbed] }).catch(err => console.log(`I was unable to send the message into: ${message.channel} \n ERR: ${err}`))
 
     setTimeout(async () => {
       await message.guild.members.unban(mentionedUser)

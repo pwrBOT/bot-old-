@@ -29,43 +29,49 @@ module.exports = {
         '⚙️ Anticurse ⚙️:   Section Name : **anticurse enable/disable**\n​')
       .setColor('RED')
 
-    Guild.findOne({ guildId: message.guild.id }, async (err, data) => {
-      if (!data) return message.channel.send({ embeds: [nothing] })
+    const data = await Guild.findOne({ guildId: message.guild.id })
+    if (!data) return message.channel.send({ embeds: [nothing] })
 
-      // Chat Bot Channel
-      if (!data.chatbotChannel) {
-        chatbotchannel = '`Not Set Up`'
-      } else chatbotchannel = `<#${data.chatbotChannel}>`
-      // Welcome Channel
-      if (!data.welcomeChannel) {
-        welcomeChannel = '`Not Set Up`'
-      } else welcomeChannel = `<#${data.welcomeChannel}>`
-      // Leave Channel
-      if (!data.leaveChannel) {
-        leaveChannel = '`Not Set Up`'
-      } else leaveChannel = `<#${data.leaveChannel}>`
-      // Level Channel
-      if (!data.levelChannel) {
-        levelChannel = '`Not Set Up`'
-      } else levelChannel = `<#${data.levelChannel}>`
-      // Ticket Channel
-      if (!data.ticketParent) {
-        ticketParent = '`Not Set Up`'
-      } else ticketParent = `<#${data.ticketParent}>`
-      // Log Channel
-      if (!data.logsChannel) {
-        logsChannel = '`Not Set Up`'
-      } else logsChannel = `<#${data.logsChannel}>`
-      // |=================================================================================|
-      // |=================================================================================|
-      // |                                | THE EMBED |                                    |
-      // |=================================================================================|
-      // |=================================================================================|
+    // Chat Bot Channel
+    let chatbotchannel
+    if (!data.chatbotChannel) {
+      chatbotchannel = '`Not Set Up`'
+    } else chatbotchannel = `<#${data.chatbotChannel}>`
+    // Welcome Channel
+    let welcomeChannel
+    if (!data.welcomeChannel) {
+      welcomeChannel = '`Not Set Up`'
+    } else welcomeChannel = `<#${data.welcomeChannel}>`
+    // Leave Channel
+    let leaveChannel
+    if (!data.leaveChannel) {
+      leaveChannel = '`Not Set Up`'
+    } else leaveChannel = `<#${data.leaveChannel}>`
+    // Level Channel
+    let levelChannel
+    if (!data.levelChannel) {
+      levelChannel = '`Not Set Up`'
+    } else levelChannel = `<#${data.levelChannel}>`
+    // Ticket Channel
+    let ticketParent
+    if (!data.ticketParent) {
+      ticketParent = '`Not Set Up`'
+    } else ticketParent = `<#${data.ticketParent}>`
+    // Log Channel
+    let logsChannel
+    if (!data.logsChannel) {
+      logsChannel = '`Not Set Up`'
+    } else logsChannel = `<#${data.logsChannel}>`
+    // |=================================================================================|
+    // |=================================================================================|
+    // |                                | THE EMBED |                                    |
+    // |=================================================================================|
+    // |=================================================================================|
 
-      const ConfigEmbed = new Discord.MessageEmbed()
-        .setTitle(`${message.guild.name}'s Configuration`)
-        .setThumbnail(message.guild.iconURL({ dynamic: true }))
-        .setDescription(`Usage ${data.prefix}<section-name> [value]\n\n\n` +
+    const ConfigEmbed = new Discord.MessageEmbed()
+      .setTitle(`${message.guild.name}'s Configuration`)
+      .setThumbnail(message.guild.iconURL({ dynamic: true }))
+      .setDescription(`Usage ${data.prefix}<section-name> [value]\n\n\n` +
           '***__General__***\n\n' +
           `⚙️ **Prefix** ⚙️:   \`${data.prefix || '`Not Set Up`'}\`\n` +
           `📄 **Language** 📄:   \`${data.language || '`Not Set Up`'}\`\n` +
@@ -80,11 +86,10 @@ module.exports = {
           '***__Features__***\n\n' +
           `⚙️ **Autorole** ⚙️:   \`${data.autoRole || 'Not Set Up (default is off)'}\`\n` +
           `⚙️ **Anticurse** ⚙️:   \`${data.antiCurse || 'Not Set Up (default is off)'}\`\n`
-        )
-        .setFooter(message.author.tag, message.author.displayAvatarURL())
-        .setTimestamp()
+      )
+      .setFooter(message.author.tag, message.author.displayAvatarURL())
+      .setTimestamp()
 
-      message.channel.send({ embeds: [ConfigEmbed] })
-    })
+    message.channel.send({ embeds: [ConfigEmbed] })
   }
 }

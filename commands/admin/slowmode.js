@@ -8,7 +8,7 @@ module.exports = {
 
   run: async (client, message, args) => {
     if (!message.member.permissions.has('MANAGE_CHANNELS')) {
-      messages.channel.send({ embeds: [new Discord.MessageEmbed().setDescription('You Cannot do that, Missing Permissions: \`MANAGE_CHANNELS\`').setColor('RED')] })
+      message.channel.send({ embeds: [new Discord.MessageEmbed().setDescription('You Cannot do that, Missing Permissions: `MANAGE_CHANNELS`').setColor('RED')] })
       return
     }
 

@@ -15,8 +15,6 @@ module.exports = {
       if (err) throw err
       if (data) {
         if (data.cmds.includes(command)) {
-          let commandNumber // ???
-
           for (let i = 0; i < data.cmds.length; i++) {
             if (data.cmds[i] === command) data.cmds.splice(i, 1)
           }

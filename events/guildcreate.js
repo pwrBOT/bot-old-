@@ -4,7 +4,7 @@ const guildSchema = require('../models/guild')
 
 client.on('guildCreate', async (guild) => {
   // Finding A Channel In The Guild To Send A Message
-  let channelToSendTo;
+  let channelToSendTo
   guild.channels.cache.forEach((channel) => {
     if (channel.type === 'GUILD_TEXT' && !channelToSendTo && channel.permissionsFor(guild.me).has('SEND_MESSGES')) {
       channelToSendTo = channel

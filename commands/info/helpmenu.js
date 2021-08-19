@@ -29,8 +29,6 @@ module.exports = {
       }
     })
 
-    const embed = new Discord.MessageEmbed().setDescription('Please Choose a Category In The Dropdown Menu')
-
     const components = (state) => [
       new Discord.MessageActionRow()
         .addComponents(
@@ -49,11 +47,6 @@ module.exports = {
             )
         )
     ]
-
-    const initialMessage = await message.reply({ // ??? unused variable
-      embeds: [embed],
-      components: components(false)
-    })
 
     const collector = message.channel.createMessageComponentCollector({
       componentType: 'SELECT_MENU'

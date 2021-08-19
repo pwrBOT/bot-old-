@@ -9,19 +9,13 @@ module.exports = {
   description: 'Shows leaderboard for top players xp rank',
 
   run: async (client, message, args) => {
+    // find the right amount of users to fetch idk?
     let top
-
-    if (message.guild.members.cache.size = 3) {
-      top = 3
-    } else if (message.guild.members.cache.size = 5) {
-      top = 3
-    } else if (message.guild.members.cache.size > 5 && message.guild.members.cache.size < 10) {
-      top = 5
-    } else if (message.guild.members.cache.size > 10 && message.guild.members.cache.size < 20) {
-      top = 10
-    } else if (message.guild.members.cache.size > 20) {
-      top = 15
-    }
+    if (message.guild.members.cache.size = 3) { top = 3 }
+    if (message.guild.members.cache.size = 5) { top = 3 }
+    if (message.guild.members.cache.size > 5 && message.guild.members.cache.size < 10) { top = 5 }
+    if (message.guild.members.cache.size > 10 && message.guild.members.cache.size < 20) { top = 10 }
+    if (message.guild.members.cache.size > 20) { top = 15 }
 
     const Leaderboard = await Levels.fetchLeaderboard(message.guild.id, top)
     console.log(Leaderboard)
@@ -29,6 +23,7 @@ module.exports = {
     if (Leaderboard.length < 1) {
       return message.channel.send('No one is ranked yet! Please make sure your level channel is set up!')
     }
+    let rawLeaderboard
     if (Leaderboard.length < top) {
       rawLeaderboard = await Levels.fetchLeaderboard(message.guild.id, Leaderboard.length)
     } else rawLeaderboard = await Levels.fetchLeaderboard(message.guild.id, top)

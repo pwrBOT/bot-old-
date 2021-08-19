@@ -15,24 +15,24 @@ module.exports = {
       .setThumbnail(client.user.displayAvatarURL())
       .setDescription('​\n**__General__**\n\n' +
 
-                `🏷️|**Bots Tag:** \`${client.user.tag}\`\n` +
-                `🆔|**Bots ID:** \`${client.user.id}\`\n` +
-                `⌚️|**Bot Created At:** \`${Moment(client.user.createdAt).fromNow()}\`\n` +
-                `⌚️|**Uptime:** \`${duration(client.uptime)}\`\n\n\n` +
+                `🏷️|**Bots Tag:** \`${client.user.tag}\`\n` +
+                `🆔|**Bots ID:** \`${client.user.id}\`\n` +
+                `⌚️|**Bot Created At:** \`${Moment(client.user.createdAt).fromNow()}\`\n` +
+                `⌚️|**Uptime:** \`${duration(client.uptime)}\`\n\n\n` +
 
                 '**__Stats__**\n\n' +
 
-                `📁|**Servers:** \`${client.guilds.cache.size}\`\n` +
-                `📁|**Channels:** \`${client.channels.cache.size}\`\n` +
-                `📁|**Users:** \`${client.users.cache.size}\`\n` +
+                `📁|**Servers:** \`${client.guilds.cache.size}\`\n` +
+                `📁|**Channels:** \`${client.channels.cache.size}\`\n` +
+                `📁|**Users:** \`${client.users.cache.size}\`\n` +
                 `🤖|**Commands:** \`${client.commands.size}\`\n\n\n` +
 
                 '**__Technical Stats__**\n\n' +
 
-                `🏓|**API Latency:** \`${client.ws.ping}ms\`\n` +
-                `👾|**Discord.js:** \`v${Discord.version}\`\n` +
-                `🤖|**Node:** \`${process.version}\`\n` +
-                `🤖|**Ram Usage:** \`${(process.memoryUsage().heapTotal / 1024 / 1024).toFixed(2) + 'MB'}\`\n`
+                `🏓|**API Latency:** \`${client.ws.ping}ms\`\n` +
+                `👾|**Discord.js:** \`v${Discord.version}\`\n` +
+                `🤖|**Node:** \`${process.version}\`\n` +
+                `🤖|**Ram Usage:** \`${(process.memoryUsage().heapTotal / 1024 / 1024).toFixed(2) + 'MB'}\`\n`
       )
     return message.channel.send({ embeds: [botEmbed] })
   }

@@ -1,6 +1,6 @@
-const { Client, CommandInteraction } = require('discord.js')
 const quick = require('quick.db')
 const discord = require('discord.js')
+
 module.exports = {
   name: 'ping',
   description: 'Displays The Bots Pings',

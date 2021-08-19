@@ -1,4 +1,4 @@
-const { CommandInteraction, Client, MessageEmbed } = require('discord.js')
+const { MessageEmbed } = require('discord.js')
 const moment = require('moment')
 
 module.exports = {
@@ -9,7 +9,7 @@ module.exports = {
      * @param {CommandInteraction} interaction
      * @param {String[]} args
      */
-  run: async (client, interaction, args) => {
+  run: async (_, interaction, args) => {
     const vanityCode = interaction.guild.vanityURLCode
     let vanityInvite = `https://discord.gg/${vanityCode}`
     if (vanityCode === null) vanityInvite = 'No Custom URL'

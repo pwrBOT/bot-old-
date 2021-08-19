@@ -1,4 +1,4 @@
-const ownerid = ['852710585937952779'] /// ??? -> ['']? != ''????
+const ownerid = ['852710585937952779'] /// ??? -> ['']? != ''???? WHAT!!! english please 🙂
 const Discord = require('discord.js')
 
 module.exports = {
@@ -7,7 +7,7 @@ module.exports = {
   permissions: ['SEND_MESSAGES'],
 
   run: async (client, message, args) => {
-    if (message.author.id == ownerid) {
+    if (message.author.id === ownerid) {
       if (!message.guild.me.permissions.has('GUILD_BANS')) {
         return message.channel.send('I Dont Have Permissions')
       }

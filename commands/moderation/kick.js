@@ -1,12 +1,11 @@
 const { MessageEmbed } = require('discord.js')
 const branding = require('../../config.json').branding
-const ms = require('ms')
 
 module.exports = {
   name: 'kick',
   aliases: [''],
   description: 'Kicks a user from the guild/server',
-  usage: 'p kick \`@user\` (reason)',
+  usage: 'p kick `@user` (reason)',
 
   run: async (client, message, args) => {
     if (!message.member.permissions.has('KICK_MEMBERS')) return message.channel.send('You are not allowed to use the kick command!')
@@ -27,7 +26,7 @@ module.exports = {
       .setColor('RED')
 
     // kick
-    if (!args[0]) return message.channel.send('You have to mention a user to kick. Example: \`p kick @user reason\`')
+    if (!args[0]) return message.channel.send('You have to mention a user to kick. Example: `p kick @user reason`')
     if (!mentionedUser) return message.channel.send('The User mentioned is not on the server.')
 
     try {

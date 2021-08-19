@@ -1,4 +1,4 @@
-const { Discord, MessageEmbed, client } = require('discord.js')
+const { MessageEmbed } = require('discord.js')
 const moment = require('moment')
 const branding = require('../../config.json').branding
 
@@ -22,19 +22,19 @@ module.exports = {
     const eventDuration = moment(eventEnd).format('h:mm a') - moment(eventStart).format('h:mm a')
 
     const embed = new MessageEmbed()
-	        .setTitle(`${eventTitle}`)
-	        .setURL('')
-        	.setDescription(`${eventDescription}`)
-        	.setThumbnail('https://pwr.lol/img/bot_logo.jpg')
+      .setTitle(`${eventTitle}`)
+      .setURL('')
+      .setDescription(`${eventDescription}`)
+      .setThumbnail('https://pwr.lol/img/bot_logo.jpg')
       .setColor('#0054ff')
-        	.addFields(
-        		{ name: 'Start:', value: `${eventStart}`, inline: true },
-        		{ name: 'End:', value: `${eventEnd}`, inline: true },
-        		{ name: 'Duration', value: `${eventDuration} h`, inline: true }
-        	)
-        	.setImage('https://pwr.lol/img/event.jpg')
-        	.setTimestamp()
-        	.setFooter(`${branding}`)
+      .addFields(
+        { name: 'Start:', value: `${eventStart}`, inline: true },
+        { name: 'End:', value: `${eventEnd}`, inline: true },
+        { name: 'Duration', value: `${eventDuration} h`, inline: true })
+
+      .setImage('https://pwr.lol/img/event.jpg')
+      .setTimestamp()
+      .setFooter(`${branding}`)
 
     interaction.editReply({ embeds: [embed] })
   }

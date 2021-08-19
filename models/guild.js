@@ -1,6 +1,7 @@
-const mongo = require('mongoose')
+const mongoose = require('mongoose')
 
-module.exports = mongo.model('GuildData', new mongo.Schema({
+module.exports = mongoose.model('guild_settings', new mongoose.Schema({
+  // _id: mongoose.Schema.Types.ObjectId,
   guildId: String,
   cmds: Array,
   prefix: String,
@@ -55,6 +56,5 @@ module.exports = mongo.model('GuildData', new mongo.Schema({
   // eventPic: String,
   // eventAccepted: String,
   // eventDeclined: String,
-  // eventTentative: String,
-
+  // eventTentative: String,ch
 }))

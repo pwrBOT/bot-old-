@@ -20,7 +20,7 @@ module.exports = {
           await interaction.guild.emojis.create(emojiURL, getEmoji.name)
 
           const emoji = await interaction.guild.emojis.cache.find(e => e.name === getEmoji.name)
-          interaction.channel.send({ content: `​\n__***Successfully Added:***__ \n> **Emoji:** ${emoji}\n> **Name:** \`${emoji.name}\`\n> **Id:** \`${emoji.id}\` to the server!` })
+          interaction.channel.send({ content: `__***Successfully Added:***__ \n> **Emoji:** ${emoji}\n> **Name:** \`${emoji.name}\`\n> **Id:** \`${emoji.id}\` to the server!` })
         } catch (error) {
           console.log(error)
           interaction.reply({ content: `ERROR!\n\`\`\`${error}\`\`\``, ephemeral: true })

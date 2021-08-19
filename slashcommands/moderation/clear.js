@@ -1,8 +1,5 @@
-const { DiscordAPIError, client, MessageEmbed } = require('discord.js')
+const { MessageEmbed } = require('discord.js')
 const branding = require('../../config.json').branding
-const prefix = require('../../config.json').prefix
-const { readdirSync } = require('fs')
-const guild = require('../../models/guild')
 
 module.exports = {
   name: 'clear',
@@ -12,7 +9,7 @@ module.exports = {
     { name: 'number', type: 'INTEGER', description: 'How much messages you want to delete?', required: true }
   ],
 
-  run: async (client, interaction, args, lang) => {
+  run: async (_, interaction, args, lang) => {
     if (!args[0]) return interaction.editReply(`${lang.MIN_ONE_MSG_DELETE}`)
     if (isNaN(args[0])) return interaction.editReply(`${lang.ENTER_A_NUMBER}`)
     if (args[0] > 99) return interaction.editReply(`${lang.NUMBER_UNDER_100}`)

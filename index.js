@@ -68,7 +68,7 @@ client.on('ready', async () => {
   devChannel.send({ embeds: [onlineEmbed] })
 })
 
-client.on('error', () => {
+client.on('error', (error) => {
   console.log('###################### ERROR ######################')
   console.log(`${error}`)
   console.log('###################################################')

@@ -9,7 +9,7 @@ module.exports = {
 
   run: async (client, message, args) => {
     const selfEmbed = new Discord.MessageEmbed()
-      .setAuthor(`${message.author.tag}\'s Avatar`, message.author.displayAvatarURL({ dynamic: true }))
+      .setAuthor(`${message.author.tag}'s Avatar`, message.author.displayAvatarURL({ dynamic: true }))
       .setImage(message.author.displayAvatarURL({ dynamic: true }))
 
     if (!args[0]) {
@@ -19,7 +19,7 @@ module.exports = {
     const user = message.mentions.members.first() || message.guild.members.cache.get(args[0])
 
     const userEmbed = new Discord.MessageEmbed()
-      .setAuthor(`${user.user.tag}\'s Avatar`, user.user.displayAvatarURL({ dynamic: true }))
+      .setAuthor(`${user.user.tag}'s Avatar`, user.user.displayAvatarURL({ dynamic: true }))
       .setImage(user.user.displayAvatarURL({ dynamic: true }))
       .setFooter(`Requested By: ${message.author.tag}`, message.author.displayAvatarURL({ dynamic: true }))
 
